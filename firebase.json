@@ -5,6 +5,7 @@
       "firebase.json",
       ".firebaserc",
       ".codex-remote-attachments",
+      ".codex-attachments",
       "node_modules",
       "firestore.rules",
       "*.py",
