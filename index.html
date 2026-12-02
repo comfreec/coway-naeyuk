@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
@@ -1654,6 +1654,157 @@
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
 
+    /* Premium consultation workspace — visual hierarchy only */
+    .site-header { text-align: left; }
+    .site-header > h1,
+    .site-header > .subtitle,
+    .site-header > .header-meta { width: min(776px, 100%); margin-left: auto; margin-right: auto; }
+    .site-header > h1 { display: flex; align-items: center; gap: 10px; }
+    .site-header > h1::before {
+      content: 'C'; display: inline-grid; place-items: center; width: 32px; height: 32px;
+      border-radius: 10px; color: #08274d; background: #fff; font-size: 1rem;
+      font-weight: 900; box-shadow: 0 7px 22px rgba(0,0,0,.16);
+    }
+    .site-header > .subtitle { display: block; margin-top: 8px; margin-bottom: 18px; font-size: .82rem; }
+    .site-header .header-meta { justify-content: flex-start; }
+    .quick-actions-card { padding: 10px; }
+    .quick-actions {
+      display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px !important;
+    }
+    .quick-actions .btn-add {
+      min-height: 52px; margin: 0 !important; padding: 10px 8px; border: 1px solid #dfe7f1;
+      color: #243750 !important; background: #f8fafc !important; box-shadow: none !important;
+      font-size: .82rem; letter-spacing: -.02em;
+    }
+    .quick-actions .btn-add:hover { color: #0b5ed7 !important; background: #f0f6ff !important; border-color: #bdd5f5; }
+    .quick-actions #btnSendYoutubeShorts {
+      grid-column: 1 / -1; min-height: 46px; color: #fff !important;
+      background: linear-gradient(135deg, #9d1731, #c92847) !important;
+      border-color: transparent; box-shadow: 0 8px 20px rgba(157,23,49,.18) !important;
+    }
+    .section-heading { position: relative; }
+    .section-heading::after {
+      content: ''; width: 34px; height: 3px; margin-left: auto; border-radius: 999px;
+      background: linear-gradient(90deg, #146ef5, #55b8ff);
+    }
+    .result-card { box-shadow: 0 16px 42px rgba(7,23,48,.08); }
+    .result-card > h2 { margin-bottom: 7px; }
+    .result-card > h2::after { display: none; }
+    .result-card .table-name-filter-wrap {
+      margin-top: 15px; padding: 12px; border-radius: 15px; background: #f5f8fc; border: 1px solid #e2e9f2;
+    }
+    .result-card .table-name-filter-wrap > label { display: block; margin-bottom: 7px; color: #354861; }
+    .result-card .table-name-filter-wrap button {
+      min-width: 66px; min-height: 44px; border: 0 !important; border-radius: 11px !important;
+      background: #112a48 !important; box-shadow: none;
+    }
+    .result-card .monthly-event-banner { margin-top: 14px; }
+    .mobile-card-cue, .mobile-savings { display: none; }
+    .compare-dock { position:fixed; left:50%; bottom:18px; z-index:920; display:none; align-items:center; gap:10px; width:min(430px,calc(100vw - 24px)); padding:10px 11px 10px 15px; border:1px solid rgba(255,255,255,.68); border-radius:17px; background:rgba(8,31,61,.94); color:#fff; box-shadow:0 15px 42px rgba(4,20,43,.3); backdrop-filter:blur(16px); transform:translateX(-50%); }
+    .compare-dock.visible { display:flex; }
+    .compare-dock-copy { flex:1; min-width:0; font-size:.76rem; font-weight:800; }
+    .compare-dock-copy small { display:block; margin-top:2px; color:rgba(255,255,255,.64); font-size:.62rem; }
+    .compare-dock button { flex:0 0 auto; width:auto; padding:9px 13px; border-radius:10px; color:#0b345f; background:#fff; font-size:.75rem; }
+    .comparison-modal { position:relative; width:min(920px,96vw); max-height:92vh; overflow:auto; padding:24px; border-radius:24px; background:#f4f7fb; box-shadow:var(--shadow-lg); }
+    .comparison-modal h3 { margin:0 42px 5px 0; color:#132842; font-size:1.25rem; }
+    .comparison-sub { margin-bottom:16px; color:#718096; font-size:.75rem; }
+    .comparison-summary { display:none; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:15px; padding:12px; border:1px solid #cfe2f7; border-radius:16px; background:linear-gradient(135deg,#edf5ff,#f7fbff); }
+    .comparison-summary.visible { display:grid; }
+    .comparison-summary-item { padding:9px 8px; border-radius:11px; background:rgba(255,255,255,.78); text-align:center; }
+    .comparison-summary-item span { display:block; color:#728299; font-size:.62rem; font-weight:750; }
+    .comparison-summary-item strong { display:block; margin-top:4px; color:#173b68; font-size:.88rem; }
+    .comparison-summary-item.accent { background:#0a5fc7; }
+    .comparison-summary-item.accent span { color:rgba(255,255,255,.72); }
+    .comparison-summary-item.accent strong { color:#fff; font-size:1rem; }
+    .comparison-summary-note { grid-column:1 / -1; color:#6d7d92; font-size:.63rem; line-height:1.45; text-align:center; }
+    .comparison-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; }
+    .comparison-card { overflow:hidden; border:1px solid #e0e7f0; border-radius:18px; background:#fff; box-shadow:0 8px 24px rgba(18,45,80,.06); }
+    .comparison-image { height:150px; padding:14px; background:linear-gradient(180deg,#fff,#f1f6fb); }
+    .comparison-image img { width:100%; height:100%; object-fit:contain; }
+    .comparison-body { padding:15px; }
+    .comparison-name { min-height:42px; color:#172b45; font-size:.88rem; font-weight:850; line-height:1.45; }
+    .comparison-model { margin-top:3px; color:#8290a3; font-size:.65rem; }
+    .comparison-prices { display:grid; gap:7px; margin-top:14px; padding-top:12px; border-top:1px solid #edf1f6; }
+    .comparison-price { display:flex; justify-content:space-between; gap:8px; color:#708096; font-size:.7rem; }
+    .comparison-price strong { color:#263b55; font-size:.8rem; }
+    .comparison-price.final strong { color:#075bd8; font-size:1rem; }
+    .comparison-saving { margin-top:10px; padding:7px 9px; border-radius:9px; color:#a73b26; background:#fff0e9; font-size:.68rem; font-weight:850; text-align:center; }
+    .comparison-event { margin-top:8px; padding:8px 9px; border-radius:9px; color:#075f78; background:#e7f8f7; font-size:.65rem; font-weight:800; line-height:1.45; }
+    .mobile-bottom-nav { display:none; }
+    @media (max-width: 600px) {
+      body { padding-bottom:76px; }
+      .site-header { text-align: left; }
+      .site-header > h1::before { width: 29px; height: 29px; border-radius: 9px; font-size: .9rem; }
+      .site-header .header-meta { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+      .site-header .current-staff-chip { grid-column: 1 / -1; justify-content: center; }
+      .site-header .btn-big-benefit { width: 100%; min-width: 0; }
+      .quick-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quick-actions .btn-add { min-height: 50px; }
+
+      /* Mobile estimate cards: same table data and actions, presentation only */
+      .result-card { padding: 18px 12px; background: rgba(255,255,255,.62); }
+      .result-card .result-wrap { overflow: visible; border: 0; background: transparent; }
+      #resultTable, #resultTable tbody { display: block; width: 100%; }
+      #resultTable thead { display: none; }
+      #resultTable tbody { display: grid; gap: 11px; }
+      #resultTable tbody tr {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+        padding: 14px; overflow: hidden; border: 1px solid #e0e8f2; border-radius: 17px;
+        background: #fff !important; box-shadow: 0 8px 24px rgba(21,45,78,.07);
+      }
+      #resultTable tbody td { border: 0; min-width: 0; }
+      #resultTable tbody td:first-child {
+        grid-column: 1 / -1; padding: 0 0 12px !important; gap: 10px !important;
+        border-bottom: 1px solid #edf1f6;
+      }
+      #resultTable tbody td:first-child img { width: 52px !important; height: 52px !important; border-radius: 13px !important; }
+      #resultTable tbody td:first-child > span > span:first-child > span:last-child { font-size: .94rem !important; color: #152841; }
+      #resultTable tbody .mobile-card-cue {
+        display: inline-flex; flex: 0 0 auto; align-items: center; align-self: center;
+        padding: 6px 8px; border-radius: 999px; color: #1767d4; background: #eef5ff;
+        font-size: .64rem; font-weight: 850; white-space: nowrap;
+      }
+      #resultTable tbody td:nth-child(2),
+      #resultTable tbody td:nth-child(3) {
+        display: flex !important; flex-direction: column; align-items: flex-start;
+        padding: 12px 4px 11px !important; font-size: .98rem !important;
+      }
+      #resultTable tbody td:nth-child(2)::before,
+      #resultTable tbody td:nth-child(3)::before {
+        margin-bottom: 4px; color: #8090a5; font-size: .66rem; font-weight: 750;
+      }
+      #resultTable tbody td:nth-child(2)::before { content: '월 렌탈료'; }
+      #resultTable tbody td:nth-child(3)::before { content: '최종 납부액'; }
+      #resultTable tbody td:nth-child(3) { align-items: flex-end; color: #075bd8 !important; font-size: 1.08rem !important; font-weight: 900 !important; }
+      #resultTable tbody .mobile-final-value { line-height: 1.15; }
+      #resultTable tbody .mobile-savings {
+        display: inline-flex; margin-top: 5px; padding: 4px 7px; border-radius: 7px;
+        color: #b23b24; background: #fff0e9; font-size: .64rem; font-weight: 850;
+      }
+      #resultTable tbody td:nth-child(4) {
+        grid-column: 1 / -1; padding: 10px 0 0 !important; border-top: 1px solid #edf1f6;
+      }
+      #resultTable tbody td:nth-child(4) > div { justify-content: flex-end !important; gap: 7px !important; }
+      #resultTable tbody td:nth-child(4) button {
+        width: 36px; min-width: 36px !important; height: 36px; min-height: 36px !important;
+        padding: 0 !important; border-radius: 10px !important; font-size: .82rem !important;
+      }
+      #resultTable tbody .empty-msg {
+        grid-column: 1 / -1; display: block !important; padding: 30px 10px !important;
+        border: 0 !important; text-align: center !important;
+      }
+      .comparison-modal { width:100vw; max-height:100dvh; min-height:100dvh; padding:20px 12px; border-radius:0; }
+      .comparison-grid { grid-template-columns:1fr; }
+      .comparison-summary { grid-template-columns:repeat(2,1fr); }
+      .comparison-card { display:grid; grid-template-columns:105px 1fr; }
+      .comparison-image { height:100%; min-height:150px; padding:10px; }
+      .compare-dock { bottom:72px; }
+      .home-scroll-btns { display:none !important; }
+      .mobile-bottom-nav { position:fixed; left:8px; right:8px; bottom:8px; z-index:910; display:grid; grid-template-columns:repeat(4,1fr); padding:6px; border:1px solid rgba(255,255,255,.78); border-radius:18px; background:rgba(255,255,255,.93); box-shadow:0 12px 34px rgba(8,32,65,.2); backdrop-filter:blur(16px); }
+      .mobile-bottom-nav button { min-width:0; padding:7px 2px; color:#52647b; background:transparent; box-shadow:none; font-size:.62rem; }
+      .mobile-bottom-nav button span { display:block; margin-bottom:2px; color:#173b68; font-size:1rem; }
+    }
+
     /* 2026년 11월 고객 이벤트 */
     .monthly-event-banner {
       width: 100%; margin: 14px 0 16px; padding: 0; overflow: hidden; text-align: left;
@@ -1672,13 +1823,13 @@
     .monthly-event-desc { margin-top: 4px; color: rgba(235,245,255,.75); font-size: .72rem; font-weight: 550; }
     .monthly-event-arrow { flex: 0 0 auto; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.12); font-size: 1.05rem; }
 
-    .event-paper { position: relative; width: min(820px, 98vw); max-height: 96vh; overflow-y: auto; padding: 23px 20px 18px; border-radius: 26px; background: #f6f8fc; box-shadow: 0 24px 80px rgba(0,20,55,.42); animation: popIn .28s ease-out; }
+    .event-paper { position: relative; display:flex; flex-direction:column; width: min(820px, 98vw); max-height: 96vh; overflow:hidden; padding: 23px 20px 18px; border-radius: 26px; background: #f6f8fc; box-shadow: 0 24px 80px rgba(0,20,55,.42); animation: popIn .28s ease-out; }
     .event-paper .impact-close { top: 17px; right: 17px; }
     .event-head { padding: 2px 48px 16px 2px; }
     .event-eyebrow { color: #146ef5; font-size: .7rem; font-weight: 850; letter-spacing: .11em; }
     .event-head h2 { margin-top: 5px; color: #12233b; font-size: 1.35rem; letter-spacing: -.045em; }
     .event-head p { margin-top: 6px; color: #6d7b8f; font-size: .78rem; line-height: 1.45; }
-    .event-stage { overflow: hidden; border-radius: 18px; background: #fff; border: 1px solid #e3e9f1; box-shadow: 0 9px 24px rgba(29,52,82,.09); touch-action: pan-y; overscroll-behavior: contain; }
+    .event-stage { flex:1 1 auto; min-height:0; overflow:auto; -webkit-overflow-scrolling:touch; border-radius: 18px; background: #fff; border: 1px solid #e3e9f1; box-shadow: 0 9px 24px rgba(29,52,82,.09); touch-action:pan-x pan-y; overscroll-behavior:contain; scrollbar-gutter:stable; }
     .event-slide { display: none; }
     .event-slide.active { display: block; animation: eventFade .2s ease-out; }
     @keyframes eventFade { from { opacity: .35; transform: translateX(8px); } to { opacity: 1; transform: none; } }
@@ -1758,46 +1909,50 @@
     .event-dots { display: flex; gap: 7px; }
     .event-dot { width: 7px; height: 7px; border-radius: 99px; background: #cbd5e1; transition: .2s; }
     .event-dot.active { width: 22px; background: #146ef5; }
-    .event-actions { display: flex; gap: 9px; }
+    .event-actions { flex:0 0 auto; display: flex; gap: 9px; padding-top:12px; background:#f6f8fc; }
     .event-actions button { min-height: 45px; }
     .event-share { color: #fff; background: linear-gradient(135deg, #0756d8, #2187ff); box-shadow: 0 8px 20px rgba(20,110,245,.2); }
     .event-save { color: #30435d; background: #e9eef5; }
-    .oct-event-card { position:relative; min-height:720px; overflow:hidden; padding:42px 34px 30px; color:#fff; text-align:center; background:radial-gradient(circle at 12% 8%,rgba(255,205,70,.34),transparent 25%),radial-gradient(circle at 92% 28%,rgba(73,184,255,.34),transparent 28%),linear-gradient(145deg,#071d42 0%,#073e85 52%,#076bc3 100%); }
+    .oct-event-card { position:relative; min-height:720px; overflow:hidden; padding:42px 34px 30px; color:#fff; text-align:center; background:radial-gradient(circle at 50% 34%,rgba(40,193,214,.2),transparent 32%),radial-gradient(circle at 9% 4%,rgba(52,126,255,.23),transparent 24%),linear-gradient(155deg,#031329 0%,#061f3d 49%,#073f69 100%); }
     .oct-event-card::before,.oct-event-card::after { content:''; position:absolute; border:1px solid rgba(255,255,255,.14); border-radius:50%; }
     .oct-event-card::before { width:260px;height:260px;right:-130px;top:-120px; }
     .oct-event-card::after { width:190px;height:190px;left:-100px;bottom:-90px; }
     .oct-event-content { position:relative;z-index:1; }
-    .oct-brand { font-size:.72rem;font-weight:900;letter-spacing:.22em;color:#b9ddff; }
-    .oct-badge { display:inline-flex;margin-top:15px;padding:7px 15px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.11);font-size:.72rem;font-weight:800;letter-spacing:.05em; }
-    .oct-title { margin-top:15px;font-size:clamp(1.8rem,6vw,3.35rem);font-weight:950;line-height:1.08;letter-spacing:-.065em; }
-    .oct-title em { color:#ffd64a;font-style:normal; }
-    .oct-lead { margin-top:10px;color:#dcecff;font-size:.92rem;font-weight:650;line-height:1.55; }
-    .oct-price-box { width:min(540px,100%);margin:25px auto 0;padding:24px 18px 20px;border:1px solid rgba(255,255,255,.34);border-radius:25px;background:rgba(255,255,255,.96);box-shadow:0 18px 44px rgba(0,12,40,.28);color:#0b2c59; }
-    .oct-price-box span { display:block;color:#477097;font-size:.78rem;font-weight:850;letter-spacing:.04em; }
-    .oct-price { margin-top:3px;color:#e63743;font-size:clamp(3rem,12vw,5.8rem);font-weight:1000;line-height:1;letter-spacing:-.075em; }
+    .oct-brand { font-size:.72rem;font-weight:900;letter-spacing:.24em;color:#76d9e7; }
+    .oct-badge { display:inline-flex;margin-top:15px;padding:7px 15px;border:1px solid rgba(108,226,225,.32);border-radius:999px;background:rgba(31,186,194,.1);color:#bffbfa;font-size:.72rem;font-weight:850;letter-spacing:.05em; }
+    .oct-title { margin-top:17px;font-size:clamp(1.9rem,6vw,3.5rem);font-weight:950;line-height:1.08;letter-spacing:-.065em; }
+    .oct-title em { color:#71e5dc;font-style:normal; }
+    .oct-lead { margin-top:11px;color:#c3d8eb;font-size:.94rem;font-weight:650;line-height:1.55; }
+    .oct-price-box { width:min(540px,100%);margin:25px auto 0;padding:24px 18px 20px;border:1px solid rgba(120,230,226,.38);border-radius:25px;background:linear-gradient(145deg,rgba(255,255,255,.99),rgba(239,250,252,.96));box-shadow:0 22px 55px rgba(0,7,24,.38),0 0 38px rgba(82,222,218,.12);color:#0b2c59; }
+    .oct-price-box span { display:block;color:#45677f;font-size:.78rem;font-weight:850;letter-spacing:.04em; }
+    .oct-regular-price { display:inline-flex;align-items:center;gap:8px;margin-bottom:7px;color:#80909e;font-size:.9rem;font-weight:800; }
+    .oct-regular-price s { color:#697b89;font-size:1.2rem;font-weight:900;text-decoration-color:#e05861;text-decoration-thickness:2px; }
+    .oct-event-label { color:#08757c;font-size:.76rem;font-weight:950;letter-spacing:.08em; }
+    .oct-price { margin-top:3px;color:#075f78;font-size:clamp(3rem,12vw,5.8rem);font-weight:1000;line-height:1;letter-spacing:-.075em; }
+    .oct-price #monthlyEventPromoPrice { display:inline;color:inherit;font-size:inherit;font-weight:inherit;letter-spacing:inherit; }
     .oct-price small { margin-right:5px;font-size:.27em;letter-spacing:-.02em; }
-    .oct-duration { display:inline-flex;margin-top:14px;padding:8px 16px;border-radius:999px;background:#e7f2ff;color:#075bb4;font-size:.88rem;font-weight:900; }
-    .oct-products { display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:21px auto 0;max-width:670px; }
+    .oct-duration { display:inline-flex;margin-top:14px;padding:8px 16px;border-radius:999px;background:#dff8f5;color:#04686e;font-size:.88rem;font-weight:900; }
+    .oct-products { display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:22px auto 0;max-width:590px; }
     .oct-product { overflow:hidden;border:1px solid rgba(255,255,255,.28);border-radius:14px;background:#fff;box-shadow:0 8px 20px rgba(0,16,48,.16); }
-    .oct-product-image { height:92px;padding:6px;background:linear-gradient(180deg,#fff,#f2f6fa); }
+    .oct-product-image { height:112px;padding:8px;background:linear-gradient(180deg,#fff,#edf5f7); }
     .oct-product-image img { display:block;width:100%;height:100%;object-fit:contain; }
-    .oct-product-name { padding:7px 3px 8px;color:#15345b;font-size:.64rem;font-weight:900;white-space:nowrap; }
+    .oct-product-name { padding:8px 3px 9px;color:#123750;font-size:.72rem;font-weight:900;white-space:nowrap; }
     .oct-steps { display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:22px auto 0;max-width:650px; }
     .oct-step { padding:13px 8px;border-radius:14px;background:rgba(3,24,57,.48);border:1px solid rgba(255,255,255,.12); }
-    .oct-step b { display:block;color:#ffd64a;font-size:.67rem; }
+    .oct-step b { display:block;color:#6fe5df;font-size:.67rem; }
     .oct-step span { display:block;margin-top:4px;color:#fff;font-size:.72rem;font-weight:800;line-height:1.35; }
+    .oct-detail-wrap{display:none;margin:18px auto 0;max-width:650px;text-align:left}.oct-detail-title{margin-bottom:8px;color:#9de9ff;font-size:.72rem;font-weight:950;letter-spacing:.08em}.oct-detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.oct-detail-card{padding:11px 10px;border:1px solid rgba(255,255,255,.16);border-radius:13px;background:rgba(255,255,255,.09)}.oct-detail-card strong{display:block;color:#fff;font-size:.76rem}.oct-detail-card em{display:block;margin-top:4px;color:#ffe16f;font-size:.82rem;font-style:normal;font-weight:950;line-height:1.32}.oct-detail-card small{display:block;margin-top:5px;color:#c7d9ea;font-size:.58rem;line-height:1.45}.oct-extra-list{display:grid;gap:6px;margin-top:8px}.oct-extra-item{padding:9px 11px;border-left:3px solid #64dfd7;border-radius:8px;background:rgba(1,19,46,.44);color:#dcecff;font-size:.62rem;line-height:1.45}.oct-extra-item b{color:#fff}.oct-contract-box{margin:0 0 10px;padding:12px;border:1px solid rgba(255,225,105,.35);border-radius:13px;background:rgba(255,225,105,.08)}.oct-contract-head{display:flex;justify-content:space-between;gap:8px;margin-bottom:9px;color:#fff;font-size:.7rem;font-weight:900}.oct-contract-head span{color:#bcd6ee;font-size:.58rem}.oct-contract-rules{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.oct-contract-rule{padding:8px 4px;border-radius:9px;background:rgba(0,17,43,.55);text-align:center}.oct-contract-rule b{display:block;color:#fff;font-size:.68rem}.oct-contract-rule strong{display:block;margin-top:2px;color:#ffe16f;font-size:.8rem}.oct-detail-section-label{margin:13px 0 7px;color:#9de9ff;font-size:.65rem;font-weight:950;letter-spacing:.06em}.oct-exclusion-list{margin:0;padding:10px 12px 10px 27px;border-radius:11px;background:rgba(0,14,35,.48);color:#c7d9ea;font-size:.58rem;line-height:1.55}.oct-source-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.oct-source-links a{padding:6px 9px;border:1px solid rgba(157,233,255,.35);border-radius:999px;color:#bdefff;font-size:.55rem;text-decoration:none;background:rgba(0,0,0,.18)}
+    .oct-detail-card small{white-space:pre-line}
     .oct-notice { margin:19px auto 0;max-width:640px;padding-top:15px;border-top:1px solid rgba(255,255,255,.19);color:#c9dbef;font-size:.61rem;line-height:1.65;text-align:left; }
     .oct-bottom { margin-top:15px;color:#fff;font-size:.78rem;font-weight:850; }
     @media (max-width:480px) {
       .oct-event-card { min-height:0;padding:31px 18px 24px; }
-      .oct-products { grid-template-columns:repeat(6,1fr);gap:7px; }
-      .oct-product { grid-column:span 2; }
-      .oct-product-image { height:76px; }
-      .oct-product:nth-child(4) { grid-column:2 / span 2; }
-      .oct-product:nth-child(5) { grid-column:4 / span 2; }
+      .oct-products { grid-template-columns:repeat(3,1fr);gap:7px; }
+      .oct-product-image { height:88px; }
       .oct-steps { grid-template-columns:1fr;gap:6px; }
       .oct-step { display:grid;grid-template-columns:46px 1fr;align-items:center;padding:10px 12px;text-align:left; }
       .oct-step span { margin-top:0; }
+      .oct-detail-grid{grid-template-columns:1fr}.oct-detail-card{padding:10px 11px}.oct-contract-rules{grid-template-columns:repeat(2,1fr)}
     }
     #imageZoomModal.event-native-zoom { align-items: stretch; overflow: auto; padding: 0; background: rgba(4,12,25,.96); }
     #imageZoomModal.event-native-zoom .image-zoom-container {
@@ -1818,10 +1973,13 @@
       .monthly-event-desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .event-paper { width: 100vw; max-width: none; height: 100dvh; max-height: none; padding: 20px 10px 14px; border-radius: 0; }
       .event-head { padding-left: 3px; }
-      .event-head p::after { content: ' · 카드를 두 번 터치하면 큰 화면으로 열립니다'; }
+      .event-head p::after { content: ' · 두 손가락으로 확대할 수 있습니다'; }
     }
     .monthly-event-control { margin:2px 48px 18px 0; padding:12px 14px; border:1px solid #ffd0bd; border-radius:16px; background:linear-gradient(135deg,#fff8f2,#fff0e8); box-shadow:0 6px 18px rgba(235,91,39,.1); }
     .monthly-event-control label { display:flex; align-items:center; gap:11px; cursor:pointer; }
+    .monthly-event-contract-date { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; padding-top:10px; border-top:1px solid #f0d9cc; }
+    .monthly-event-contract-date span { color:#8a5a43; font-size:.7rem; font-weight:800; }
+    .monthly-event-contract-date input { width:auto; min-height:36px; padding:6px 9px; border-color:#e8c8b7; background:#fff; font-size:.75rem; }
     .monthly-event-control input { width:23px; height:23px; flex:0 0 auto; accent-color:#ef4b23; }
     .monthly-event-control span { display:flex; flex-direction:column; gap:3px; color:#7b2d16; line-height:1.25; }
     .monthly-event-control b { font-size:1.04rem; }
@@ -1834,12 +1992,16 @@
     .monthly-event-product { position:relative; display:block; margin:5px auto 15px; color:#dcecff; font-size:1.05rem; font-weight:700; word-break:keep-all; }
     .monthly-event-image { position:relative; width:190px; height:155px; margin:0 auto 18px; display:flex; align-items:center; justify-content:center; border-radius:20px; background:#fff; box-shadow:0 12px 28px rgba(0,0,0,.22); filter:none; overflow:hidden; }
     .monthly-event-image img { width:100%; height:100%; object-fit:contain; }
+    .monthly-event-trade-in { margin-top:12px; padding:12px; border:1px solid rgba(255,221,103,.55); border-radius:12px; background:rgba(255,255,255,.13); color:#fff; font-size:.84rem; font-weight:800; line-height:1.55; }
+    .monthly-event-trade-in strong { display:block; margin-bottom:3px; color:#ffdd67; font-size:1rem; }
+    .monthly-event-trade-in small { display:block; margin-top:4px; color:#e1edff; font-weight:600; }
     .monthly-event-lead { position:relative; margin-top:3px; font-size:1.05rem; font-weight:700; color:#d8e9ff; }
     .monthly-event-price { position:relative; margin:2px 0 8px; color:#fff; font-size:1.35rem; font-weight:900; line-height:1; }
     .monthly-event-price strong { display:inline-block; margin:0 4px; color:#ffe268; font-size:3.7rem; font-weight:900; letter-spacing:-.07em; text-shadow:0 4px 15px rgba(0,0,0,.28); }
     .monthly-event-message { position:relative; display:inline-block; margin-top:10px; padding:11px 17px; border:none; border-radius:12px; background:rgba(255,255,255,.13); color:#fff; font-size:inherit; font-weight:800; }
     .monthly-event-footnote { position:relative; margin-top:16px; color:rgba(255,255,255,.72); font-size:.7rem; }
     @media(max-width:600px) { .monthly-event-control{margin-right:38px}.monthly-event-poster{padding:26px 16px 24px}.monthly-event-image{width:190px;height:155px;margin-bottom:18px}.monthly-event-price strong{font-size:3.15rem} }
+    .ai-manager{width:min(920px,96vw);max-height:92vh;overflow:auto;padding:24px;border-radius:24px;background:#f5f7fb;color:#172033}.ai-manager-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}.ai-manager-head h3{margin:0;font-size:1.35rem}.ai-manager-head p{margin:5px 0 0;color:#68758a;font-size:.78rem}.ai-manager-close{border:0;background:#e7ebf2;width:36px;height:36px;border-radius:50%;font-size:1.15rem}.ai-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:15px}.ai-tab{padding:10px 7px;border:1px solid #dbe2ec;border-radius:11px;background:#fff;color:#526075;font-size:.76rem;font-weight:800}.ai-tab.active{border-color:#1769e8;background:#1769e8;color:#fff;box-shadow:0 7px 17px rgba(23,105,232,.2)}.ai-panel{display:none}.ai-panel.active{display:block}.ai-summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.ai-stat{padding:14px 10px;border:1px solid #e0e6ef;border-radius:14px;background:#fff;text-align:center}.ai-stat strong{display:block;color:#1261d6;font-size:1.25rem}.ai-stat span{color:#708096;font-size:.68rem}.ai-result{min-height:180px;padding:14px;border:1px solid #e0e6ef;border-radius:15px;background:#fff}.ai-result h4{margin:0 0 10px}.ai-list{display:grid;gap:8px}.ai-row{display:flex;align-items:flex-start;gap:9px;padding:10px;border-radius:10px;background:#f7f9fc;font-size:.78rem;line-height:1.45}.ai-row input{flex:0 0 auto;margin-top:3px}.ai-row-main{flex:1;min-width:0}.ai-row-main small{display:block;color:#77859a;margin-top:2px}.ai-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ai-primary,.ai-secondary{min-height:42px;padding:0 15px;border:0;border-radius:11px;font-weight:850}.ai-primary{color:#fff;background:linear-gradient(135deg,#075bd8,#2588ff)}.ai-secondary{color:#34445b;background:#e8edf4}.ai-field{margin-bottom:10px}.ai-field label{display:block;margin-bottom:5px;color:#64748b;font-size:.72rem;font-weight:800}.ai-field select,.ai-field textarea{width:100%;border:1px solid #d7dfeb;border-radius:11px;background:#fff;padding:10px;font:inherit}.ai-field textarea{min-height:150px;resize:vertical;line-height:1.55}.ai-highlight{padding:15px;border-radius:14px;color:#fff;background:linear-gradient(135deg,#072b65,#0879d9)}.ai-highlight strong{display:block;color:#ffe06b;font-size:1.2rem;margin-top:4px}@media(max-width:600px){.ai-manager{width:100vw;max-height:100dvh;border-radius:0;padding:17px 11px}.ai-tabs{grid-template-columns:repeat(2,1fr)}.ai-summary-grid{grid-template-columns:repeat(2,1fr)}}
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -2038,7 +2200,8 @@
 </div>
 
 <div class="site-header">
-  <h1>🔥 최저가 할인혜택</h1>
+  <h1>코웨이 혜택 계산서</h1>
+  <p class="subtitle">제품별 렌탈료와 적용 가능한 혜택을 한눈에 비교하세요</p>
   <div class="header-meta">
     <span class="current-staff-chip" id="currentStaffChip" onclick="openStaffPickerModal()">
       <span class="dot"></span>
@@ -2060,12 +2223,12 @@
   </div>
 </div>
 
-<div class="card">
-  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+<div class="card quick-actions-card">
+  <div class="quick-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
     <button type="button" class="btn-add" onclick="openCareCardModal()" style="flex:1;margin:0;">💳 명함</button>
-    <button type="button" class="btn-add" onclick="openCareVoucherModal()" style="flex:1;margin:0;background:linear-gradient(135deg,#00b09b,#96c93d);">🎁 상품</button>
-    <button type="button" class="btn-add" id="btnShareBoth" style="flex:1;margin:0;background:linear-gradient(135deg,#667eea,#764ba2);color:white;font-weight:800;box-shadow:0 4px 15px rgba(102,126,234,0.4);">🎁 상품</button>
-    <button type="button" class="btn-add" id="btnShareMiteVideo" style="flex:1;margin:0;background:linear-gradient(135deg,#ff512f,#dd2476);color:white;font-weight:800;box-shadow:0 4px 15px rgba(255,81,47,0.4);">🎬 영상</button>
+    <button type="button" class="btn-add" onclick="openCareVoucherModal()" style="flex:1;margin:0;background:linear-gradient(135deg,#00b09b,#96c93d);">🎁 상품권</button>
+    <button type="button" class="btn-add" id="btnShareBoth" style="flex:1;margin:0;background:linear-gradient(135deg,#667eea,#764ba2);color:white;font-weight:800;box-shadow:0 4px 15px rgba(102,126,234,0.4);">💌 명함+상품권</button>
+    <button type="button" class="btn-add" id="btnShareMiteVideo" style="flex:1;margin:0;background:linear-gradient(135deg,#ff512f,#dd2476);color:white;font-weight:800;box-shadow:0 4px 15px rgba(255,81,47,0.4);">🎬 케어 영상</button>
     <button type="button" class="btn-add" id="btnSendYoutubeShorts" style="flex:0 0 100%;width:100%;margin:0;background:linear-gradient(135deg,#ff0033,#b90024);color:white;font-weight:800;box-shadow:0 4px 15px rgba(220,0,40,0.28);">🎁 코웨이 고객 전용 · 쇼츠 무료 라이선스</button>
   </div>
 </div>
@@ -2079,7 +2242,7 @@
 </div>
 
 <div class="card">
-  <h2 onclick="toggleAddProductForm()" style="cursor:pointer; user-select:none;">➕ 제품 추가 <span id="toggleArrow">▼</span></h2>
+  <h2 class="section-heading" onclick="toggleAddProductForm()" style="cursor:pointer; user-select:none;">제품 직접 추가 <span id="toggleArrow">▼</span></h2>
   <div id="addProductForm" class="form-grid" style="display:none;">
     <div class="form-group full"><label>제품명</label><input type="text" id="productName" placeholder="예) 코웨이 공기청정기 AP-1019C" /></div>
     <div class="form-group full"><label>모델명</label><input type="text" id="productModel" placeholder="예) AP-1019C" /></div>
@@ -2117,9 +2280,9 @@
   </div>
 </div>
 
-<div class="card">
-  <h2 style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;">
-    <span>📋 할인 계산 내역</span>
+<div class="card result-card">
+  <h2 class="section-heading" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;">
+    <span>할인 계산 내역</span>
     <span style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
       <button type="button" class="btn-bulk" onclick="openBulkModal()" id="bulkEditBtn" style="display:none;">⚡ 일괄 변경</button>
       <button type="button" class="btn-bulk" onclick="uploadCowayExcel()" id="uploadCowayBtn" style="display:none;background:linear-gradient(135deg,#0a5bb0,#2491ff);box-shadow:0 4px 14px rgba(10,91,176,0.25);">📥 코웨이 엑셀 업로드</button>
@@ -2135,13 +2298,13 @@
     </div>
   </div>
 
-  <button type="button" class="monthly-event-banner" onclick="window.open('https://m.coway.com/event/detail?eventno=403','_blank','noopener,noreferrer')" aria-label="코웨이 11월 고객 특별혜택 공식 페이지 열기">
+  <button type="button" class="monthly-event-banner" id="monthlyEventBanner" onclick="openMonthlyEvent()" aria-label="코웨이 월간 고객 특별혜택 크게 보기">
     <span class="monthly-event-banner-inner">
-      <span class="monthly-event-date"><strong>2026</strong><span>11</span></span>
+      <span class="monthly-event-date"><strong id="monthlyEventBannerYear">2026</strong><span id="monthlyEventBannerMonth">11</span></span>
       <span class="monthly-event-copy">
-        <span class="monthly-event-kicker">NOVEMBER SPECIAL EVENT</span>
-        <span class="monthly-event-title">11월 고객 특별 혜택</span>
-        <span class="monthly-event-desc">대부분의 제품을 5~12개월간 월 1만원으로</span>
+        <span class="monthly-event-kicker" id="monthlyEventBannerKicker">NOVEMBER SPECIAL EVENT</span>
+        <span class="monthly-event-title" id="monthlyEventBannerTitle">최대 1년, 월 렌탈료 1만원</span>
+        <span class="monthly-event-desc" id="monthlyEventBannerDescription">정수기 · 공기청정기 · 비데 특별 프로모션</span>
       </span>
       <span class="monthly-event-arrow" aria-hidden="true">›</span>
     </span>
@@ -2253,37 +2416,37 @@
   <section class="event-paper" id="monthlyEventPaper" role="dialog" aria-modal="true" aria-labelledby="monthlyEventTitle">
     <button type="button" class="impact-close" onclick="closeMonthlyEventDirect()" aria-label="이벤트 닫기">✕</button>
     <header class="event-head">
-      <div class="event-eyebrow">COWAY · NOVEMBER 2026</div>
-      <h2 id="monthlyEventTitle">11월 고객 특별 혜택</h2>
-      <p>한 장으로 크게 보고 저장하거나 고객에게 바로 공유하세요.</p>
+      <div class="event-eyebrow" id="monthlyEventEyebrow">COWAY · NOVEMBER 2026</div>
+      <h2 id="monthlyEventTitle">11월 환경가전 특별 혜택</h2>
+      <p>고객에게 한 장으로 보여주고 이미지로 바로 공유할 수 있습니다.</p>
     </header>
     <div class="event-stage" id="monthlyEventStage">
       <article class="event-slide active">
         <div class="oct-event-card">
           <div class="oct-event-content">
             <div class="oct-brand">COWAY SPECIAL BENEFIT</div>
-            <div class="oct-badge">2026년 11월 한정 특별 프로모션</div>
-            <div class="oct-title">필요했던 코웨이 제품을<br><em>부담 없이 시작하세요</em></div>
-            <div class="oct-lead">대부분의 제품을 파격적인 렌탈료로 만나보세요</div>
+            <div class="oct-badge" id="monthlyEventBadge">2026년 11월 환경가전 특별 프로모션</div>
+            <div class="oct-title"><span id="monthlyEventHeroLine1">렌탈료 부담을 낮춘</span><br><em id="monthlyEventHeroEmphasis">특별한 최대 1년</em></div>
+            <div class="oct-lead" id="monthlyEventLead">코웨이 인기 환경가전을 지금 가장 가볍게 시작하세요</div>
             <div class="oct-price-box">
-              <span>프로모션 적용 기간 월 렌탈료</span>
-              <div class="oct-price"><small>월</small>10,000원</div>
-              <div class="oct-duration">제품별 5개월 ~ 최대 12개월</div>
+              <div class="oct-regular-price" id="monthlyEventNormalPriceWrap">정상 월 렌탈료 <s id="monthlyEventNormalPrice">3~4만원대</s></div>
+              <div class="oct-event-label">행사 적용 시</div>
+              <div class="oct-price"><small>월</small><span id="monthlyEventPromoPrice">10,000원</span></div>
+              <div class="oct-duration" id="monthlyEventDuration">제품별 최대 12개월 특별 렌탈료</div>
             </div>
-            <div class="oct-products" aria-label="11월 혜택 주요 코웨이 제품군">
+            <div class="oct-products" id="monthlyEventProducts" aria-label="월간 혜택 주요 코웨이 제품군">
               <div class="oct-product"><div class="oct-product-image"><img src="아이콘 얼음.png" alt="코웨이 정수기"></div><div class="oct-product-name">정수기</div></div>
               <div class="oct-product"><div class="oct-product-image"><img src="노블.png" alt="코웨이 공기청정기"></div><div class="oct-product-name">공기청정기</div></div>
               <div class="oct-product"><div class="oct-product-image"><img src="스스로케어.png" alt="코웨이 비데"></div><div class="oct-product-name">비데</div></div>
-              <div class="oct-product"><div class="oct-product-image"><img src="모던파운데이션.png" alt="코웨이 BEREX 매트리스"></div><div class="oct-product-name">BEREX 매트리스</div></div>
-              <div class="oct-product"><div class="oct-product-image"><img src="안마의자 페블체어.png" alt="코웨이 BEREX 안마의자"></div><div class="oct-product-name">BEREX 안마기</div></div>
             </div>
-            <div class="oct-steps">
-              <div class="oct-step"><b>STEP 01</b><span>원하는 제품 선택</span></div>
-              <div class="oct-step"><b>STEP 02</b><span>제품별 혜택기간 확인</span></div>
-              <div class="oct-step"><b>STEP 03</b><span>월 1만원으로 시작</span></div>
+            <div class="oct-steps" id="monthlyEventBenefits">
+              <div class="oct-step"><b>BENEFIT 01</b><span>인기 환경가전 대상</span></div>
+              <div class="oct-step"><b>BENEFIT 02</b><span>최대 12개월 특별가</span></div>
+              <div class="oct-step"><b>BENEFIT 03</b><span>맞춤 상담으로 확인</span></div>
             </div>
-            <div class="oct-notice">※ 제품 및 약정 조건에 따라 혜택 적용 기간은 5~12개월로 다릅니다.<br>※ 일부 제품은 행사 대상에서 제외될 수 있으며, 중복 할인 및 적용 조건은 제품별로 다를 수 있습니다.<br>※ 정확한 대상 제품과 행사 종료 후 렌탈료는 신청 전 담당자를 통해 확인해 주세요.</div>
-            <div class="oct-bottom">지금 가장 좋은 조건으로 상담받아 보세요</div>
+            <div class="oct-detail-wrap" id="monthlyEventDetailWrap"><div class="oct-detail-title">제품별 상세 혜택</div><div id="monthlyEventContractRules"></div><div class="oct-detail-grid" id="monthlyEventProductBenefits"></div><div class="oct-detail-section-label" id="monthlyEventAdditionalLabel">추가로 받을 수 있는 혜택</div><div class="oct-extra-list" id="monthlyEventAdditionalPromotions"></div><div class="oct-detail-section-label" id="monthlyEventExclusionLabel">신청 전 꼭 확인하세요</div><ul class="oct-exclusion-list" id="monthlyEventExclusions"></ul><div class="oct-source-links" id="monthlyEventSourceLinks"></div></div>
+            <div class="oct-notice" id="monthlyEventNotices">※ 정수기·공기청정기·비데 중 행사 대상 제품에 한해 적용됩니다.<br>※ 제품 및 약정 조건에 따라 적용 기간과 행사 종료 후 렌탈료가 달라집니다.<br>※ 일부 제품 제외 및 중복 할인 조건은 신청 전 담당자를 통해 확인해 주세요.</div>
+            <div class="oct-bottom" id="monthlyEventCta">내가 받을 수 있는 혜택을 지금 확인해 보세요</div>
           </div>
         </div>
       </article>
@@ -2378,7 +2541,7 @@
     
     <!-- 🏷️ 혜택 이미지 버튼 영역 -->
     <div class="bb-image-buttons">
-      <button type="button" class="bb-image-btn bb-card-promo-btn" onclick="openCardPromotionSlider()">💳 11월 카드</button>
+      <button type="button" class="bb-image-btn bb-card-promo-btn" id="cowayCardBenefitsBtn" onclick="openCowayCardBenefits()" aria-label="이번 달 코웨이 카드 혜택 보기">💳 카드 혜택</button>
       <button type="button" class="bb-image-btn" onclick="openImageZoom('사용해야되는이유.jpg', '사용해야하는 이유')">❓</button>
     </div>
     
@@ -2473,6 +2636,28 @@
 <div class="home-scroll-btns" id="homeScrollBtns">
   <button type="button" class="home-scroll-btn" id="homeScrollUp" aria-label="위로 이동">▲</button>
   <button type="button" class="home-scroll-btn" id="homeScrollDown" aria-label="아래로 이동">▼</button>
+</div>
+
+<div class="compare-dock" id="compareDock" aria-live="polite">
+  <div class="compare-dock-copy"><span id="compareDockCount">0개 제품 선택</span><small>최대 3개까지 한눈에 비교할 수 있습니다</small></div>
+  <button type="button" onclick="openComparisonModal()">비교하기</button>
+</div>
+
+<nav class="mobile-bottom-nav" aria-label="모바일 빠른 메뉴">
+  <button type="button" onclick="focusMobileProductSearch()"><span>⌕</span>제품 검색</button>
+  <button type="button" onclick="scrollToCalculation()"><span>▤</span>계산 내역</button>
+  <button type="button" onclick="openMonthlyEvent()"><span>◇</span>월 이벤트</button>
+  <button type="button" onclick="scrollToShareTools()"><span>↗</span>공유</button>
+</nav>
+
+<div class="modal-overlay" id="comparisonModal" onclick="closeComparisonModal(event)">
+  <section class="comparison-modal" role="dialog" aria-modal="true" aria-labelledby="comparisonTitle">
+    <button type="button" class="settings-close-btn" onclick="closeComparisonModalDirect()" aria-label="비교 닫기">✕</button>
+    <h3 id="comparisonTitle">제품 혜택 비교</h3>
+    <p class="comparison-sub">월 렌탈료와 적용된 할인 결과를 나란히 비교하세요.</p>
+    <div class="comparison-summary" id="comparisonSummary"></div>
+    <div class="comparison-grid" id="comparisonGrid"></div>
+  </section>
 </div>
 
 <!-- 이미지 확대 모달 -->
@@ -2613,6 +2798,7 @@
             <small>전체 제품 할인율 한 번에 수정</small>
           </span>
         </button>
+        <button type="button" class="settings-btn" onclick="handleSettingsAction('openAiManager')"><span class="sb-icon">✨</span><span class="sb-text"><strong>AI 상품 관리</strong><small>검수 · 보정 · 추천 · 고객문자</small></span></button>
       </div>
     </div>
 
@@ -2643,6 +2829,19 @@
       </div>
     </div>
   </div>
+</div>
+
+<div class="modal-overlay" id="aiManagerModal" onclick="closeAiManager(event)" style="z-index:10020;">
+  <section class="ai-manager" onclick="event.stopPropagation()">
+    <header class="ai-manager-head"><div><h3>✨ AI 상품 관리</h3><p>분석 결과를 먼저 확인하고, 선택한 항목만 반영합니다.</p></div><button class="ai-manager-close" onclick="closeAiManagerDirect()">✕</button></header>
+    <nav class="ai-tabs"><button class="ai-tab active" data-ai-tab="audit" onclick="switchAiTab('audit')">📊 엑셀 검수</button><button class="ai-tab" data-ai-tab="cleanup" onclick="switchAiTab('cleanup')">✍️ 이름·분류</button><button class="ai-tab" data-ai-tab="images" onclick="switchAiTab('images')">🖼️ 이미지</button><button class="ai-tab" data-ai-tab="discount" onclick="switchAiTab('discount')">💰 할인 추천</button><button class="ai-tab" data-ai-tab="message" onclick="switchAiTab('message')">💬 고객 문자</button><button class="ai-tab" data-ai-tab="report" onclick="switchAiTab('report')">📝 월초 보고서</button></nav>
+    <div class="ai-panel active" id="aiPanel-audit"><div id="aiAuditContent" class="ai-result"></div><div class="ai-actions"><button class="ai-primary" onclick="runAiAudit()">다시 검수</button></div></div>
+    <div class="ai-panel" id="aiPanel-cleanup"><div id="aiCleanupContent" class="ai-result"></div><div class="ai-actions"><button class="ai-primary" onclick="applyAiCleanup()">선택 항목 적용</button><button class="ai-secondary" onclick="prepareAiCleanup()">다시 분석</button></div></div>
+    <div class="ai-panel" id="aiPanel-images"><div id="aiImagesContent" class="ai-result"></div></div>
+    <div class="ai-panel" id="aiPanel-discount"><div class="ai-field"><label>분석할 제품</label><select id="aiDiscountProduct" onchange="renderAiDiscount()"></select></div><div id="aiDiscountContent" class="ai-result"></div></div>
+    <div class="ai-panel" id="aiPanel-message"><div class="ai-field"><label>안내할 제품</label><select id="aiMessageProduct" onchange="generateAiCustomerMessage()"></select></div><div class="ai-field"><label>말투</label><select id="aiMessageTone" onchange="generateAiCustomerMessage()"><option value="short">짧고 명확하게</option><option value="kind">친절하게</option><option value="child">자녀에게 전달하기 좋게</option></select></div><div class="ai-field"><textarea id="aiMessageText"></textarea></div><div class="ai-actions"><button class="ai-primary" onclick="shareAiMessage()">문자로 공유</button><button class="ai-secondary" onclick="copyAiMessage()">문구 복사</button></div></div>
+    <div class="ai-panel" id="aiPanel-report"><div id="aiReportContent" class="ai-result"></div><div class="ai-actions"><button class="ai-primary" onclick="copyAiReport()">보고서 복사</button></div></div>
+  </section>
 </div>
 
 <!-- 일괄 변경 모달 -->
@@ -2724,8 +2923,9 @@
     <div id="monthlyEventControlUI" class="monthly-event-control" style="display:none;">
       <label>
         <input type="checkbox" id="modalMonthlyEventCheck" onchange="toggleModalMonthlyEvent()">
-        <span><b>🔥 11월 특별 이벤트 적용</b><small>체크하면 고객용 월 1만원 화면으로 전환됩니다</small></span>
+        <span><b id="modalMonthlyEventTitle">🔥 이번 달 특별 이벤트 적용</b><small id="modalMonthlyEventDescription">체크하면 고객용 이벤트 화면으로 전환됩니다</small></span>
       </label>
+      <div class="monthly-event-contract-date"><span>계약 예정일</span><input type="date" id="modalContractDate" onchange="refreshModalContent()"></div>
     </div>
     <div id="noteContent"></div>
     
@@ -2997,13 +3197,30 @@
   }
   // 코웨이 공식몰 검색어: 내부 약칭/사이즈/관리 옵션은 제거하고
   // 공식몰에서 인식하기 쉬운 제품명 또는 실제 모델코드로 정규화한다.
+  function addCowayProductSpacing(value = '') {
+    let spaced = String(value || '')
+      .replace(/공기\s*청정기/gi, '공기청정기')
+      .replace(/의류\s*청정기/gi, '의류청정기')
+      .replace(/음식물\s*처리기/gi, '음식물처리기');
+    const terms = [
+      '공기청정기', '의류청정기', '음식물처리기', '하이브리드', '스스로케어',
+      '듀얼클린', '아이콘', '노블', '플러스', '프라임', '엘리트', '정수기',
+      '비데', '연수기', '제습기', '가습기', '안마의자', '매트리스', '페블체어'
+    ];
+    terms.forEach(term => {
+      spaced = spaced.replace(new RegExp(term, 'gi'), ` ${term} `);
+    });
+    return spaced.replace(/\s+/g, ' ').trim();
+  }
+
   function getCowaySearchQuery(name = '', model = '') {
     const rawName = String(name || '').trim();
     const rawModel = String(model || '').trim();
-    // CMSS-PR04M_V2처럼 실제 모델코드인 경우에만 모델명을 우선한다.
+    // 공식몰은 일부 모델코드 검색이 누락되므로 제품명이 있으면 제품명을 우선한다.
+    // 제품명이 없을 때만 AP-2023K, CMSS-PR04M_V2 같은 모델코드를 사용한다.
     const looksLikeModelCode = /^(?=.*[a-z])(?=.*\d)[a-z0-9]+(?:[-_][a-z0-9]+)+/i.test(rawModel);
-    if (looksLikeModelCode) return rawModel.replace(/\s+/g, ' ').trim();
-    const original = looksLikeModelCode ? rawModel : [rawName, rawModel].filter(Boolean).join(' ');
+    if (!rawName && looksLikeModelCode) return rawModel.replace(/\s+/g, ' ').trim();
+    const original = rawName || rawModel;
     let query = original
       .replace(/\([^)]*\)/g, ' ')
       .replace(/\[[^\]]*\]/g, ' ')
@@ -3019,7 +3236,10 @@
 
     // 자주 쓰는 내부 약칭을 코웨이 공식 상품명으로 변환한다.
     if (/하이브리드\s*4/i.test(query)) query = 'BEREX 하이브리드 4 매트리스';
-    query = query.replace(/([가-힣A-Za-z])(\d+)/g, '$1 $2').replace(/\s+/g, ' ').trim();
+    query = addCowayProductSpacing(query)
+      .replace(/([가-힣A-Za-z])(\d+)/g, '$1 $2')
+      .replace(/\s+/g, ' ')
+      .trim();
     return query || original;
   }
 
@@ -3030,6 +3250,37 @@
       return 'https://www.coway.com/product/detail?optno=8&prdno=26';
     }
     return `https://www.coway.com/search?schtxt=${encodeURIComponent(getCowaySearchQuery(name, model))}`;
+  }
+
+  async function resolveCowayProductSearchUrl(name = '', model = '') {
+    const fallbackUrl = `https://www.coway.com/search?schtxt=${encodeURIComponent(getCowaySearchQuery(name, ''))}`;
+    if (!String(model || '').trim()) return fallbackUrl;
+    try {
+      // 실제 상품 식별은 모델명으로 하고, 검색창에는 공식 등록 상품명을 표시한다.
+      const searchData = await getCowaySearchData(model);
+      const candidates = collectCowayImageCandidates(searchData && searchData.obj ? searchData.obj.content : searchData);
+      const best = selectBestCowayImageCandidate(candidates, model);
+      if (best && best.score >= 45 && best.productName) {
+        const officialQuery = getCowaySearchQuery(best.productName, '');
+        if (officialQuery) return `https://www.coway.com/search?schtxt=${encodeURIComponent(officialQuery)}`;
+      }
+    } catch (error) {
+      console.warn('모델명 기준 코웨이 상품 조회 실패:', error);
+    }
+    return fallbackUrl;
+  }
+
+  function openCowayProduct(event, name = '', model = '') {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    const popup = window.open('about:blank', '_blank');
+    resolveCowayProductSearchUrl(name, model).then(url => {
+      if (popup && !popup.closed) popup.location.replace(url);
+      else window.open(url, '_blank');
+    });
+    return false;
   }
   let bigBenefitNameSearch = '';
   function getProductVisualByName(name = '') {
@@ -3075,6 +3326,12 @@
         String(mapping.model || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, '') === normalizedModel
       );
       if (modelMapping) return ensureImageExtension(modelMapping.imageFileName);
+    }
+
+    const normalizedName = productNameLower.replace(/\s+/g, '');
+    if (/^ap1726j(?:wh|be|br|gr|gy|bk)?$/.test(normalizedModel)
+      || /^(?:코웨이)?노블공기청정기플러스(?:17평형?|\(17평형?\)|\(57㎡\))$/.test(normalizedName)) {
+      return 'product-images/AP-1726J.png';
     }
 
     // 엑셀 제품은 모델이 정확히 일치할 때만 사용자가 저장한 이미지를 사용한다.
@@ -3195,12 +3452,10 @@
     return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
   }
 
-  // 엑셀 제품 자동 할인 오버라이드 (카드할인 + 결합할인)
+  // 엑셀 제품 자동 할인 오버라이드 (카드할인)
   function applyExcelOverride(raw) {
     if (!raw) return raw;
     const wx = { ...raw };
-    // 결합할인 기본 5% (openModal과 동일)
-    if (!wx.bundleDisc || wx.bundleDisc === 0) wx.bundleDisc = 5;
     if (raw.source !== 'excel' && raw.source !== 'coway_excel') return wx;
     // 엑셀 제품: 카드할인 기본 24,000원 (약정/타사보상은 이미 렌탈료에 반영됨)
     if (!(raw.card > 0)) wx.card = 24000;
@@ -3210,6 +3465,9 @@
   function calcProduct(raw, applyCard = true) {
     const { rental=0, contract=0, halfDisc=0, rerentalDisc=0, disc=0,
             extraDisc=0, bundleDisc=0, multiDisc=0, competitor=0, corasol=0, card=0 } = raw;
+    // 결합할인과 동시구매 할인은 중복 적용 불가.
+    // 동시구매 할인이 있으면 저장된 결합할인 값과 관계없이 계산에서 제외한다.
+    const effectiveBundleDisc = multiDisc > 0 ? 0 : bundleDisc;
     const contractAmt     = contract;
     const afterContract   = rental - contractAmt;
     const halfDiscAmt     = Math.round(afterContract * (halfDisc / 100));
@@ -3222,7 +3480,7 @@
     const afterExtra      = afterDisc - extraDiscAmt;
     // 타사보상할인 먼저
     const afterCompetitor = afterExtra - competitor;
-    const bundleDiscAmt   = Math.round(afterCompetitor * (bundleDisc / 100));
+    const bundleDiscAmt   = Math.round(afterCompetitor * (effectiveBundleDisc / 100));
     const afterBundle     = afterCompetitor - bundleDiscAmt;
     const multiDiscAmt    = Math.round(afterBundle * (multiDisc / 100));
     const afterMulti      = afterBundle - multiDiscAmt;
@@ -3230,7 +3488,7 @@
     const cardAmt         = applyCard ? card : 0;
     const finalAmt        = Math.max(0, afterCorasol - cardAmt);
     const totalDisc       = rental - finalAmt;
-    return { ...raw, contractAmt, halfDiscAmt, rerentalDiscAmt, discAmt,
+    return { ...raw, bundleDisc: effectiveBundleDisc, contractAmt, halfDiscAmt, rerentalDiscAmt, discAmt,
              extraDiscAmt, bundleDiscAmt, multiDiscAmt, totalDisc, finalAmt };
   }
 
@@ -3637,6 +3895,140 @@
   window.closeEditModal = function(e) { if (e.target === document.getElementById('editModal')) document.getElementById('editModal').classList.remove('open'); }
   window.closeEditModalDirect = function() { document.getElementById('editModal').classList.remove('open'); }
 
+  const comparisonProductIds = new Set();
+
+  function getMonthlyEventSchedules(raw) {
+    const data = window.monthlyEventData || {};
+    const normalize = value => String(value || '').replace(/\s+/g, '').toLowerCase().replace(/^(?:코웨이|berex|비렉스)+/i, '');
+    const category = normalize(raw.category || getSmartCategory(raw));
+    const name = normalize(raw.name);
+    const model = normalize(raw.model);
+    const benefits = Array.isArray(data.productBenefits) ? data.productBenefits : [];
+    const contractYears = Number((String(raw.contractName || '').match(/(\d+)\s*년/) || [])[1]);
+    const matches = benefits.map(item => {
+      const itemCategory = normalize(item.category);
+      const names = Array.isArray(item.productNames) ? item.productNames.map(normalize) : [];
+      const models = Array.isArray(item.models) ? item.models.map(normalize) : [];
+      const productMatched = names.some(value => value && name && (name.includes(value) || value.includes(name))) ||
+        models.some(value => value && model && (value === model || getCowayModelBase(value) === getCowayModelBase(model)));
+      const environmentBenefit = ['정수기', '비데', '공기청정기'].some(value => itemCategory.includes(normalize(value)));
+      const categoryMatched = itemCategory && category && (category.includes(itemCategory) || itemCategory.includes(category));
+      // 환경가전은 제품군 전체 행사가 있어 카테고리 일치를 허용하지만,
+      // BEREX 침대·프레임·안마 제품은 명시된 제품명/모델이 일치할 때만 적용한다.
+      const itemYears = Array.isArray(item.contractYears) ? item.contractYears : [];
+      if (itemYears.length && !itemYears.some(year => Number(year) === contractYears)) return { item, priority: 0 };
+      const priority = productMatched ? 4 : Number(item.matchCategory !== false && environmentBenefit && categoryMatched);
+      return { item, priority: priority ? priority + Number(itemYears.length > 0) : 0 };
+    }).filter(match => match.priority > 0).sort((a, b) => b.priority - a.priority);
+    const environmental = ['정수기', '비데', '공기청정기'].some(value => category.includes(normalize(value)));
+    const dateInput = document.getElementById('modalContractDate');
+    const start = dateInput && dateInput.value ? new Date(`${dateInput.value}T00:00:00`) : new Date();
+    const rules = Array.isArray(data.contractDurationRules) ? data.contractDurationRules : [];
+    const rule = rules.find(item => Number(item.contractYears) === contractYears);
+    return matches.map(({ item: benefit }) => {
+      const benefitType = String(benefit.benefitType || 'monthly_price');
+      const defaultMonths = environmental && !benefit.contractYears?.length && benefitType === 'monthly_price' ? Number(rule?.benefitMonths) : 0;
+      const months = defaultMonths || Number(benefit.durationMonths) || 0;
+      const end = months > 0 ? new Date(start.getFullYear(), start.getMonth() + months - 1, 1) : null;
+      return {
+        months,
+        endText: end ? `${end.getFullYear()}년 ${end.getMonth() + 1}월까지` : '',
+        afterText: String(benefit.afterPriceText || ''),
+        benefitType,
+        benefitText: String(benefit.benefitText || ''),
+        conditions: Array.isArray(benefit.conditions) ? benefit.conditions : [],
+        promoPrice: Number(benefit.promoPrice) || Number(data.promoPrice) || 0,
+        discountRate: Number(benefit.discountRate) || (/반값|50\s*%/.test(String(benefit.benefitText || '')) ? 50 : 0)
+      };
+    });
+  }
+
+  function getMonthlyEventSchedule(raw) {
+    return getMonthlyEventSchedules(raw)[0] || null;
+  }
+
+  function getMonthlyEventBenefitLabel(schedule, data = window.monthlyEventData || {}) {
+    if (schedule?.benefitType === 'half_price') {
+      const rate = Number(schedule.discountRate) || 50;
+      return `월 렌탈료 ${rate}% 할인`;
+    }
+    if (schedule && schedule.benefitType !== 'monthly_price') return schedule.benefitText || '월 렌탈료 할인';
+    const price = Number(schedule?.promoPrice) || Number(data?.promoPrice) || 10000;
+    return `월 렌탈료 ${price.toLocaleString('ko-KR')}원`;
+  }
+
+  function getMonthlyWaterPurifierTradeIn(raw, data) {
+    const model = normalizeCowayModel(raw.model).split('_')[0];
+    if (!model || !Array.isArray(data.additionalPromotions)) return null;
+    return data.additionalPromotions.find(item => item?.type === 'water_purifier_trade_in' &&
+      Array.isArray(item.models) && item.models.some(value => normalizeCowayModel(value).split('_')[0] === model)) || null;
+  }
+
+  function updateComparisonDock() {
+    const dock = document.getElementById('compareDock');
+    const count = comparisonProductIds.size;
+    if (dock) dock.classList.toggle('visible', count > 0);
+    const label = document.getElementById('compareDockCount');
+    if (label) label.textContent = `${count}개 제품 선택`;
+  }
+
+  function toggleProductComparison(id, event) {
+    if (event) event.stopPropagation();
+    if (comparisonProductIds.has(id)) comparisonProductIds.delete(id);
+    else {
+      if (comparisonProductIds.size >= 3) { alert('제품 비교는 최대 3개까지 가능합니다.'); return; }
+      comparisonProductIds.add(id);
+    }
+    updateComparisonDock();
+    window.renderTable();
+  }
+
+  function getMonthlyMultiPurchaseRate() {
+    const promotions = Array.isArray(window.monthlyEventData?.additionalPromotions) ? window.monthlyEventData.additionalPromotions : [];
+    for (const item of promotions) {
+      const text = `${item.title || ''} ${item.benefitText || ''} ${(item.conditions || []).join(' ')}`;
+      if (!/동시|패키지|2대\s*이상/.test(text)) continue;
+      const matched = text.match(/(\d+(?:\.\d+)?)\s*%/);
+      if (matched && Number(matched[1]) > 0) return Number(matched[1]);
+    }
+    return 0;
+  }
+
+  function openComparisonModal() {
+    const selected = [...comparisonProductIds].map(id => (window.products || []).find(item => item._id === id)).filter(Boolean);
+    if (selected.length < 2) { alert('비교할 제품을 2개 이상 선택해주세요.'); return; }
+    const data = window.monthlyEventData || {};
+    const packageRate = getMonthlyMultiPurchaseRate();
+    let totalBefore = 0;
+    let totalAfter = 0;
+    const grid = document.getElementById('comparisonGrid');
+    grid.innerHTML = selected.map(raw => {
+      const before = calcProduct({ ...raw, multiDisc: 0 });
+      // 결합할인과 동시구매 할인은 중복 적용할 수 없다.
+      // 동시구매 프로모션을 선택하면 결합할인은 반드시 제외한다.
+      const after = packageRate > 0 ? calcProduct({ ...raw, bundleDisc: 0, multiDisc: packageRate }) : calcProduct(raw);
+      totalBefore += before.finalAmt;
+      totalAfter += after.finalAmt;
+      const packageSaving = Math.max(0, before.finalAmt - after.finalAmt);
+      const image = getProductImagePath(after.name, raw.source === 'excel' || raw.source === 'coway_excel', raw.model || '');
+      const schedule = getMonthlyEventSchedule(raw);
+      return `<article class="comparison-card"><div class="comparison-image"><img src="${image}" alt="${escapeHtml(after.name)}" onerror="window.fallbackProductThumb(this, '${escapeHtml(after.name).replace(/'/g, "\\'")}');"></div><div class="comparison-body"><div class="comparison-name">${escapeHtml(after.name)}</div><div class="comparison-model">${escapeHtml(raw.model || '모델명 확인')}</div><div class="comparison-prices"><div class="comparison-price"><span>월 렌탈료</span><strong>${fmt(after.rental)}</strong></div><div class="comparison-price"><span>개별 할인 적용</span><strong>${fmt(before.finalAmt)}</strong></div>${packageRate > 0 ? `<div class="comparison-price final"><span>동시구매 ${packageRate}% 적용</span><strong>${fmt(after.finalAmt)}</strong></div>` : `<div class="comparison-price final"><span>최종 납부액</span><strong>${fmt(after.finalAmt)}</strong></div>`}</div><div class="comparison-saving">${packageRate > 0 ? `동시구매로 월 ${fmt(packageSaving)} 추가 절약` : `매월 ${fmt(after.totalDisc)} 절약`}</div>${schedule ? `<div class="comparison-event">${Number(data.month)}월 이벤트 · ${escapeHtml(getMonthlyEventBenefitLabel(schedule, data))}<br>${schedule.endText} (${schedule.months}개월)</div>` : ''}</div></article>`;
+    }).join('');
+    const totalSaving = Math.max(0, totalBefore - totalAfter);
+    const summary = document.getElementById('comparisonSummary');
+    if (summary) {
+      summary.classList.toggle('visible', selected.length >= 2);
+      summary.innerHTML = `<div class="comparison-summary-item"><span>선택 제품</span><strong>${selected.length}개</strong></div><div class="comparison-summary-item"><span>개별 구매 합계</span><strong>${fmt(totalBefore)}</strong></div><div class="comparison-summary-item"><span>동시구매 할인</span><strong>${packageRate > 0 ? `${packageRate}% · -${fmt(totalSaving)}` : '이번 달 혜택 없음'}</strong></div><div class="comparison-summary-item accent"><span>최종 월 합계</span><strong>${fmt(totalAfter)}</strong></div><div class="comparison-summary-note">${packageRate > 0 ? `${Number(data.month) || new Date().getMonth() + 1}월 동시구매 ${packageRate}%를 적용했습니다. 등록된 결합할인이 있는 제품도 동시구매 할인과 중복 적용되지 않습니다.` : '현재 월간 이벤트 자료에서 동시구매 할인율을 찾지 못해 등록된 제품 할인만 계산했습니다.'}</div>`;
+    }
+    document.getElementById('comparisonModal').classList.add('open');
+  }
+
+  function closeComparisonModal(event) { if (event.target === document.getElementById('comparisonModal')) closeComparisonModalDirect(); }
+  function closeComparisonModalDirect() { document.getElementById('comparisonModal').classList.remove('open'); }
+  function focusMobileProductSearch() { const el = document.getElementById('tableNameFilter'); if (el) { el.scrollIntoView({ behavior:'smooth', block:'center' }); setTimeout(() => el.focus(), 350); } }
+  function scrollToCalculation() { const el = document.querySelector('.result-card'); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); }
+  function scrollToShareTools() { const el = document.querySelector('.quick-actions-card'); if (el) el.scrollIntoView({ behavior:'smooth', block:'center' }); }
+
   window.renderTable = function() {
     const tbody = document.getElementById('tableBody');
     
@@ -3783,6 +4175,7 @@
       const productSubInfo = [raw.model, isExcel ? raw.careType : '', isExcel ? raw.contractName : ''].filter(Boolean).join(' · ');
       return `<tr 
         data-id="${p._id}"
+        onclick="if(window.matchMedia('(max-width: 600px)').matches && !event.target.closest('button, img')) openBestModal('${p._id}')"
         oncontextmenu="copyToForm('${p._id}');return false;" 
         ontouchstart="startLongPress('${p._id}')" 
         ontouchend="cancelLongPress()" 
@@ -3801,12 +4194,14 @@
             </span>
             ${productSubInfo ? `<span style="font-size:0.68rem;color:#6b7a91;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:0;">${escapeHtml(productSubInfo)}</span>` : ''}
           </span>
+          <span class="mobile-card-cue" aria-hidden="true">혜택 보기 ›</span>
         </td>
         <td style="padding:6px 3px;white-space:nowrap;font-size:0.85rem;display:none;">${fmt(p.rental)}</td>
-        <td style="color:#0057a8;font-weight:700;padding:6px 3px;white-space:nowrap;font-size:0.85rem;">${fmt(p.finalAmt)}</td>
+        <td style="color:#0057a8;font-weight:700;padding:6px 3px;white-space:nowrap;font-size:0.85rem;"><span class="mobile-final-value">${fmt(p.finalAmt)}</span>${p.totalDisc > 0 ? `<span class="mobile-savings">월 ${fmt(p.totalDisc)} 절약</span>` : ''}</td>
         <td style="padding:6px 2px;">
           <div style="display:flex;gap:1px;justify-content:center;align-items:center;flex-wrap:nowrap;">
             <button class="detail-btn" onclick="event.stopPropagation(); toggleFavorite('${p._id}')" title="즐겨찾기" style="padding:2px 4px;font-size:0.8rem;min-height:24px;min-width:24px;border-color:${isFavorite ? '#ffc107' : '#ddd'};color:${isFavorite ? '#ffc107' : '#aaa'};">${isFavorite ? '⭐' : '☆'}</button>
+            <button class="detail-btn" onclick="toggleProductComparison('${p._id}', event)" title="제품 비교" style="padding:2px 4px;font-size:0.65rem;min-height:24px;min-width:24px;border-color:${comparisonProductIds.has(p._id) ? '#14a6a1' : '#b8c7d9'};color:${comparisonProductIds.has(p._id) ? '#087b77' : '#708096'};background:${comparisonProductIds.has(p._id) ? '#e7f8f7' : '#f7f9fc'};">${comparisonProductIds.has(p._id) ? '✓' : '⇄'}</button>
             <button class="detail-btn" onclick="openModal('${p._id}')" title="상세내역" style="padding:2px 4px;font-size:0.65rem;min-height:24px;min-width:24px;">📝</button>
             <button class="btn-best" onclick="openBestModal('${p._id}')" title="최고의 할인" style="padding:2px 4px;font-size:0.65rem;min-height:24px;min-width:24px;">🔥</button>
             <button class="detail-btn" style="border-color:#f39c12;color:#f39c12;padding:2px 4px;font-size:0.65rem;min-height:24px;min-width:24px;" onclick="openEditModal('${p._id}')" title="수정">✏️</button>
@@ -4008,29 +4403,66 @@
     }
 
     const isExcel = raw && (raw.source === 'excel' || raw.source === 'coway_excel');
-    const cowaySearchName = getCowaySearchQuery(p.name, isExcel ? raw.model : '');
-    const cowayProductUrl = getCowayProductUrl(p.name, isExcel ? raw.model : '');
+    const cowaySearchName = getCowaySearchQuery(p.name, raw.model || '');
+    const cowayProductUrl = getCowayProductUrl(p.name, raw.model || '');
     const productImgPath = getProductImagePath(p.name, isExcel, raw.model || '');
-    const monthlyEventEligibleCategories = new Set(['정수기', '비데', '공기청정기']);
     const monthlyEventCategory = String(raw.category || p.category || '').replace(/\s+/g, '');
     const monthlyEventProductName = String(p.name || raw.name || '').replace(/\s+/g, '');
-    const monthlyEventEligibleByName = /(정수기|비데|공기청정기)/.test(monthlyEventProductName);
-    const monthlyEventEligible = monthlyEventEligibleCategories.has(monthlyEventCategory) || monthlyEventEligibleByName;
+    const monthlyCategories = window.monthlyEventEligibleCategories || new Set(['정수기', '비데', '공기청정기']);
+    const monthlyEventEligibleByName = [...monthlyCategories].some(category => monthlyEventProductName.includes(String(category).replace(/\s+/g, '')));
+    const environmentalEventCategory = ['정수기', '비데', '공기청정기'].some(category => monthlyEventCategory.includes(category) || monthlyEventProductName.includes(category));
+    const [matchedMonthlySchedule, ...otherMonthlySchedules] = getMonthlyEventSchedules(raw);
+    const eventData = window.monthlyEventData || {};
+    const tradeIn = getMonthlyWaterPurifierTradeIn(raw, eventData);
+    const waterPurifier = monthlyEventCategory.includes('정수기') || monthlyEventProductName.includes('정수기');
+    const modelRestrictedWaterEvent = waterPurifier && eventData.productBenefits?.some(item => item.category === '정수기' && item.matchCategory === false);
+    const monthlyEventEligible = tradeIn || modelRestrictedWaterEvent
+      ? Boolean(tradeIn || matchedMonthlySchedule)
+      : environmentalEventCategory
+      ? (monthlyCategories.has(monthlyEventCategory) || monthlyEventEligibleByName)
+      : Boolean(matchedMonthlySchedule);
     const monthlyEventControl = document.getElementById('monthlyEventControlUI');
     const monthlyEventCheck = document.getElementById('modalMonthlyEventCheck');
+    const monthlyContractDate = document.getElementById('modalContractDate');
+    if (monthlyContractDate && !monthlyContractDate.value) {
+      const now = new Date();
+      monthlyContractDate.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
     if (!monthlyEventEligible) modalMonthlyEventActive = false;
     if (monthlyEventControl) monthlyEventControl.style.display = monthlyEventEligible ? 'block' : 'none';
     if (monthlyEventCheck) monthlyEventCheck.checked = modalMonthlyEventActive && monthlyEventEligible;
 
     if (modalMonthlyEventActive && monthlyEventEligible) {
+      const eventYear = Number(eventData.year) || new Date().getFullYear();
+      const eventMonth = Number(eventData.month) || (new Date().getMonth() + 1);
+      const eventPrice = Number(eventData.promoPrice) || 10000;
+      const eventSchedule = matchedMonthlySchedule;
+      const tradeInOnly = tradeIn && !eventSchedule;
+      const tradeInHtml = tradeIn ? `<div class="monthly-event-trade-in"><strong>${escapeHtml(tradeIn.title)}</strong><div>${escapeHtml(tradeIn.benefitText)}</div><small>${escapeHtml((tradeIn.conditions || []).join(' · '))}</small></div>` : '';
+      const tradeInText = tradeIn ? `\n\n${tradeIn.title}\n${tradeIn.benefitText}\n${(tradeIn.conditions || []).join(' · ')}` : '';
+      const eventBenefitLabel = getMonthlyEventBenefitLabel(eventSchedule, eventData);
+      const eventHeadline = eventSchedule?.benefitType === 'half_price'
+        ? `<strong>${Number(eventSchedule.discountRate) || 50}%</strong> 할인`
+        : !eventSchedule || eventSchedule.benefitType === 'monthly_price'
+          ? `월 <strong>${(Number(eventSchedule?.promoPrice) || eventPrice).toLocaleString('ko-KR')}</strong>원`
+          : escapeHtml(eventBenefitLabel);
+      const eventDetails = schedule => [
+        schedule.endText && `계약일 기준 ${schedule.endText} (${schedule.months}개월)`,
+        ...schedule.conditions,
+        schedule.afterText
+      ].filter(Boolean);
+      const eventScheduleText = eventSchedule ? eventDetails(eventSchedule).map(detail => `\n${detail}`).join('') : '';
+      const eventScheduleHtml = eventScheduleText ? `<div class="monthly-event-trade-in">${eventDetails(eventSchedule).map(detail => `<div>${escapeHtml(detail)}</div>`).join('')}</div>` : '';
+      const otherEventHtml = otherMonthlySchedules.map(schedule => `<div class="monthly-event-trade-in"><strong>${escapeHtml(getMonthlyEventBenefitLabel(schedule, eventData))}</strong>${eventDetails(schedule).map(detail => `<div>${escapeHtml(detail)}</div>`).join('')}</div>`).join('');
+      const otherEventText = otherMonthlySchedules.map(schedule => `\n\n${[getMonthlyEventBenefitLabel(schedule, eventData), ...eventDetails(schedule)].join('\n')}`).join('');
       const safeName = escapeHtml(p.name || '코웨이 제품');
       const safeImg = String(productImgPath || '').replace(/"/g, '&quot;');
-      document.getElementById('noteContent').innerHTML = `<div class="monthly-event-poster"><div class="monthly-event-kicker">2026 NOVEMBER SPECIAL</div><div class="monthly-event-title">🔥 11월 고객 특별 이벤트</div><div class="monthly-event-product">${safeName}</div><div class="monthly-event-image"><img src="${safeImg}" alt="${safeName}" onerror="window.fallbackProductThumb(this, '${safeName.replace(/'/g, "\\'")}');"></div><div class="monthly-event-lead">이번 달, 이 제품을 특별하게</div><div class="monthly-event-price">월 <strong>10,000</strong>원</div><div class="monthly-event-message">부담은 가볍게, 혜택은 확실하게!</div><div class="monthly-event-footnote">※ 행사 적용 여부와 세부 조건은 담당자에게 확인해 주세요.</div></div>`;
+      document.getElementById('noteContent').innerHTML = `<div class="monthly-event-poster"><div class="monthly-event-kicker">${eventYear} ${getEnglishMonth(eventMonth)} SPECIAL</div><div class="monthly-event-title">🔥 ${eventMonth}월 고객 특별 이벤트</div><div class="monthly-event-product">${safeName}</div><div class="monthly-event-image"><img src="${safeImg}" alt="${safeName}" onerror="window.fallbackProductThumb(this, '${safeName.replace(/'/g, "\\'")}');"></div><div class="monthly-event-lead">이번 달, 이 제품을 특별하게</div>${tradeInOnly ? '' : `<div class="monthly-event-price">${eventHeadline}</div>${eventScheduleHtml}`}${otherEventHtml}${tradeInHtml}<div class="monthly-event-message">부담은 가볍게, 혜택은 확실하게!</div><div class="monthly-event-footnote">※ 행사 적용 여부와 세부 조건은 담당자에게 확인해 주세요.</div></div>`;
       const today = new Date().toLocaleDateString('ko-KR');
       document.getElementById('noteStamp').textContent = '작성일 : ' + today;
       const corasolUI = document.getElementById('corasolControlUI');
       if (corasolUI) corasolUI.style.display = 'none';
-      currentSmsText = `🔥 [코웨이 11월 고객 특별 이벤트] 🔥\n\n제품 : ${p.name}\n\n✨ 이번 달 특별 혜택\n월 렌탈료 10,000원\n\n부담은 가볍게, 혜택은 확실하게!\n\n※ 행사 적용 여부와 세부 조건은 담당자에게 확인해 주세요.\n📅 작성일 : ${today}`;
+      currentSmsText = `🔥 [코웨이 ${eventMonth}월 고객 특별 이벤트] 🔥\n\n제품 : ${p.name}\n\n✨ 이번 달 특별 혜택\n${tradeInOnly ? '' : eventBenefitLabel + eventScheduleText}${otherEventText}${tradeInText}\n\n부담은 가볍게, 혜택은 확실하게!\n\n※ 행사 적용 여부와 세부 조건은 담당자에게 확인해 주세요.\n📅 작성일 : ${today}`;
       return;
     }
 
@@ -4103,7 +4535,7 @@
             <div style="flex:1;min-width:0;">
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
                 <span class="excel-source-tag">📊 엑셀 제품</span>
-                <a href="${cowayProductUrl}" target="_blank"
+                <a href="${cowayProductUrl}" target="_blank" data-name="${escapeHtml(p.name)}" data-model="${escapeHtml(raw.model || '')}" onclick="return openCowayProduct(event, this.dataset.name, this.dataset.model)"
                    style="color:#1a3a6e;text-decoration:none;font-size:1.1rem;font-weight:800;line-height:1.35;">
                   ${escapeHtml(p.name)}
                 </a>
@@ -4124,7 +4556,7 @@
                onerror="window.fallbackProductThumb(this, '${escapeHtml(p.name).replace(/'/g, "\\'")}');"
                onclick="event.stopPropagation(); openImageZoom('${productImgPath.replace(/'/g, "\\'")}', '${productImgPath.replace(/'/g, "\\'")}', '${escapeHtml(p.name).replace(/'/g, "\\'")}');">
           <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;">
-            <a href="${cowayProductUrl}" target="_blank" style="color:#1a3a6e;text-decoration:none;">${escapeHtml(p.name)}</a>
+            <a href="${cowayProductUrl}" target="_blank" data-name="${escapeHtml(p.name)}" data-model="${escapeHtml(raw.model || '')}" onclick="return openCowayProduct(event, this.dataset.name, this.dataset.model)" style="color:#1a3a6e;text-decoration:none;">${escapeHtml(p.name)}</a>
             ${raw.model ? `<small style="color:#6b7a91;font-weight:700;">모델 ${escapeHtml(raw.model)}</small>` : ''}
           </span>
         </div>
@@ -4211,22 +4643,10 @@
       push('프로모션 추가할인', promoAmtApplied);
       beforeCorasol -= promoAmtApplied;
     }
-    // 재렌탈 할인이 있으면 결합 할인도 항상 표시
-    const hasRerental = raw.rerentalDisc > 0 && window.modalRerentalDiscOverride !== 0;
-    if (raw.bundleDisc > 0 || modalBundleDiscOverride !== null || hasRerental) {
-      let bRate;
-      if (modalBundleDiscOverride !== null) {
-        bRate = modalBundleDiscOverride;
-      } else if (raw.bundleDisc > 0) {
-        bRate = raw.bundleDisc;
-      } else {
-        // 재렌탈 할인만 있을 때 기본값
-        bRate = 3;
-        modalBundleDiscOverride = 3;
-        // displayRaw도 업데이트해서 pDisplay가 올바르게 계산되도록
-        displayRaw.bundleDisc = 3;
-        pDisplay = calcProduct(displayRaw, false);
-      }
+    // 저장된 결합할인이 실제 적용될 때만 표시한다.
+    // 동시구매 할인이 적용되면 calcProduct에서 결합할인을 0으로 제외한다.
+    if (pDisplay.bundleDisc > 0) {
+      const bRate = pDisplay.bundleDisc;
       const isCanceled = bRate === 0;
       push(`결합 할인 (${bRate}%)`, pDisplay.bundleDiscAmt, '', null, isCanceled);
       if (!isCanceled) beforeCorasol -= pDisplay.bundleDiscAmt; 
@@ -4389,9 +4809,8 @@
     if (raw.disc > 0 && window.modalDiscOverride !== 0) sms += `${getNumStr()} 기본 할인 (${raw.disc}%) : - ${fmtSms(pDisplay.discAmt)}\n`;
     if (raw.extraDisc > 0 && window.modalExtraDiscOverride !== 0) sms += `${getNumStr()} 추가 할인 (${raw.extraDisc}%) : - ${fmtSms(pDisplay.extraDiscAmt)}\n`;
     if (raw.competitor > 0 && window.modalCompetitorDiscOverride !== 0) sms += `${getNumStr()} 타사보상 할인 : - ${fmtSms(pDisplay.competitor)}\n`;
-    if (raw.bundleDisc > 0 || modalBundleDiscOverride !== null) {
-      let bRate = (modalBundleDiscOverride !== null) ? modalBundleDiscOverride : raw.bundleDisc;
-      if (bRate !== 0) sms += `${getNumStr()} 결합 할인 (${bRate}%) : - ${fmtSms(pDisplay.bundleDiscAmt)}\n`;
+    if (pDisplay.bundleDisc > 0) {
+      sms += `${getNumStr()} 결합 할인 (${pDisplay.bundleDisc}%) : - ${fmtSms(pDisplay.bundleDiscAmt)}\n`;
     }
     if (pDisplay.multiDisc > 0) sms += `${getNumStr()} 동시구매 할인 (${pDisplay.multiDisc}%) : - ${fmtSms(pDisplay.multiDiscAmt)}\n`;
     if (pDisplay.corasol > 0) {
@@ -4984,7 +5403,7 @@
     modalMonthlyEventActive = false;
     const monthlyEventCheck = document.getElementById('modalMonthlyEventCheck');
     if (monthlyEventCheck) monthlyEventCheck.checked = false;
-    modalBundleDiscOverride = 5;
+    modalBundleDiscOverride = null;
     window.modalHalfDiscOverride = null;
     window.modalCompetitorDiscOverride = null;
     window.modalDiscOverride = null;
@@ -5027,6 +5446,74 @@
 
   function sendSms(e) { e.preventDefault(); window.location.href = `sms:?body=${encodeURIComponent(currentSmsText)}`; }
 
+  function blobToDataUrl(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  function getCaptureFallbackImage(productName = '') {
+    const normalized = String(productName).replace(/\s+/g, '');
+    const matchedCategory = Object.keys(MONTHLY_EVENT_PRODUCT_IMAGES).find(category => normalized.includes(category));
+    return matchedCategory ? MONTHLY_EVENT_PRODUCT_IMAGES[matchedCategory] : '';
+  }
+
+  async function prepareImagesForCapture(root) {
+    const restores = [];
+    const images = Array.from(root.querySelectorAll('img'));
+    const results = await Promise.allSettled(images.map(async img => {
+      const originalSrc = img.currentSrc || img.src;
+      if (!originalSrc) return;
+      const sourceAttribute = img.getAttribute('src');
+      const corsAttribute = img.getAttribute('crossorigin');
+      restores.push(() => {
+        if (corsAttribute === null) img.removeAttribute('crossorigin');
+        else img.setAttribute('crossorigin', corsAttribute);
+        if (sourceAttribute === null) img.removeAttribute('src');
+        else img.setAttribute('src', sourceAttribute);
+      });
+      try {
+        if (/^https?:/i.test(originalSrc) && new URL(originalSrc).origin !== location.origin) {
+          const response = await fetch(originalSrc, { mode: 'cors', cache: 'reload' });
+          if (!response.ok) throw new Error(`image HTTP ${response.status}`);
+          img.src = await blobToDataUrl(await response.blob());
+        }
+        if (img.closest('.monthly-event-image') && typeof img.decode === 'function') {
+          await img.decode();
+          const raster = document.createElement('canvas');
+          const scale = Math.min(1, 800 / Math.max(img.naturalWidth, img.naturalHeight));
+          raster.width = Math.max(1, Math.round(img.naturalWidth * scale));
+          raster.height = Math.max(1, Math.round(img.naturalHeight * scale));
+          raster.getContext('2d').drawImage(img, 0, 0, raster.width, raster.height);
+          img.src = raster.toDataURL('image/png');
+          await img.decode();
+          return;
+        }
+        if (typeof img.decode === 'function') await img.decode();
+        else if (!img.complete) await new Promise((resolve, reject) => {
+          img.addEventListener('load', resolve, { once: true });
+          img.addEventListener('error', reject, { once: true });
+        });
+      } catch (error) {
+        console.warn('캡처용 제품 이미지 변환 실패:', originalSrc, error);
+        if (img.closest('.monthly-event-image')) throw error;
+        const fallbackImage = getCaptureFallbackImage(`${img.alt || ''} ${currentProductName || ''}`);
+        img.removeAttribute('crossorigin');
+        img.src = fallbackImage || getProductThumbDataUri(img.alt || currentProductName || '코웨이 제품');
+        try { if (typeof img.decode === 'function') await img.decode(); } catch (_) {}
+      }
+    }));
+    const failure = results.find(result => result.status === 'rejected');
+    if (failure) {
+      restores.reverse().forEach(restore => restore());
+      throw failure.reason;
+    }
+    return () => restores.reverse().forEach(restore => restore());
+  }
+
   async function captureNote() {
     const el = document.getElementById('notePaper');
     const smsRow = document.querySelector('.note-sms-row');
@@ -5038,13 +5525,18 @@
     if (corasolUI) corasolUI.style.display = 'none';
     if (monthlyEventUI) monthlyEventUI.style.display = 'none';
     el.style.maxHeight = 'none'; el.style.overflowY = 'visible'; el.style.height = 'auto';
-    await new Promise(r => setTimeout(r, 100));
-    const canvas = await html2canvas(el, { backgroundColor:'#fffef5', scale:2, logging:false, useCORS:true, scrollY:-window.scrollY, scrollX:-window.scrollX, windowHeight:document.documentElement.scrollHeight });
-    el.style.maxHeight = ''; el.style.overflowY = ''; el.style.height = '';
-    smsRow.style.display = 'flex';
-    if (corasolUI) corasolUI.style.display = corasolDisplay;
-    if (monthlyEventUI) monthlyEventUI.style.display = monthlyEventDisplay;
-    return canvas;
+    let restoreImages = () => {};
+    try {
+      restoreImages = await prepareImagesForCapture(el);
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      return await html2canvas(el, { backgroundColor:'#fffef5', scale:2, logging:false, useCORS:true, scrollY:-window.scrollY, scrollX:-window.scrollX, windowHeight:document.documentElement.scrollHeight });
+    } finally {
+      restoreImages();
+      el.style.maxHeight = ''; el.style.overflowY = ''; el.style.height = '';
+      smsRow.style.display = 'flex';
+      if (corasolUI) corasolUI.style.display = corasolDisplay;
+      if (monthlyEventUI) monthlyEventUI.style.display = monthlyEventDisplay;
+    }
   }
 
   async function shareImage() {
@@ -5882,8 +6374,8 @@
       const imgPath = getProductImagePath(p.name, isExcel, p._model || p.model || '');
       const thumb = getProductThumbDataUri(p.name);
       // 숫자 버튼 클릭 시 실제 제품명 전체로 코웨이 공식몰을 검색한다.
-      const searchName = getCowaySearchQuery(p.name, isExcel ? p._model : '');
-      const productUrl = getCowayProductUrl(p.name, isExcel ? p._model : '');
+      const searchName = getCowaySearchQuery(p.name, p._model || p.model || '');
+      const productUrl = getCowayProductUrl(p.name, p._model || p.model || '');
       
       console.log('제품 이미지 경로:', imgPath, p.name, '검색어:', searchName);
 
@@ -5914,7 +6406,7 @@
       const cardExtraClass = deleteManualButton && cardActions ? ' has-delete-with-actions' : '';
       
       return `<div class="bb-lg-card${cardExtraClass}" data-id="${p._id}" ${(isFavoriteView && isDragDropEnabled) ? 'draggable="true"' : ''} onclick="benefitItemClick('${p._id}')" style="cursor:${(isFavoriteView && isDragDropEnabled) ? 'grab' : 'pointer'}">
-          <div class="bb-lg-rank" style="cursor:pointer;" onclick="event.stopPropagation(); window.open('${productUrl}', '_blank')">${idx + 1}</div>
+          <div class="bb-lg-rank" style="cursor:pointer;" data-name="${escapeHtml(p.name)}" data-model="${escapeHtml(p._model || p.model || '')}" onclick="return openCowayProduct(event, this.dataset.name, this.dataset.model)">${idx + 1}</div>
           <div class="bb-lg-thumb">
             <img src="${imgPath}" alt="제품 이미지" 
                  onerror="console.log('이미지 로드 실패, fallback 사용'); this.src='${thumb.replace(/'/g, "\\'")}'"
@@ -6388,8 +6880,6 @@
 
     // workingRaw에 오버라이드 반영
     let workingRaw = { ...raw };
-    // bundleDisc 기본 5% (openModal과 동일)
-    if (!workingRaw.bundleDisc || workingRaw.bundleDisc === 0) workingRaw.bundleDisc = 5;
     if (modalBundleDiscOverride !== null) workingRaw.bundleDisc = modalBundleDiscOverride;
     if (window.modalHalfDiscOverride !== null) workingRaw.halfDisc = window.modalHalfDiscOverride;
     if (window.modalCompetitorDiscOverride !== null) workingRaw.competitor = window.modalCompetitorDiscOverride;
@@ -6482,7 +6972,7 @@
     
     document.getElementById('bestContent').innerHTML = `
       <div class="bm-badge" style="cursor:pointer;" onclick="event.stopPropagation(); openGiftImage();">🔥 최고의 할인 혜택</div>
-      <a href="${getCowayProductUrl(p.name, isExcelRaw ? raw.model : '')}" target="_blank" style="color:#ffffff;text-decoration:none;">
+      <a href="${getCowayProductUrl(p.name, raw.model || '')}" target="_blank" data-name="${escapeHtml(p.name)}" data-model="${escapeHtml(raw.model || '')}" onclick="return openCowayProduct(event, this.dataset.name, this.dataset.model)" style="color:#ffffff;text-decoration:none;">
         <div class="bm-name">${p.name}</div>
       </a>
       <div class="bm-disc-section">
@@ -6621,6 +7111,8 @@
         openCategoryManager();
       } else if (action === 'openProductImageSettings' && typeof openProductImageSettings === 'function') {
         openProductImageSettings();
+      } else if (action === 'openAiManager' && typeof openAiManager === 'function') {
+        openAiManager();
       }
     }, 200);
   }
@@ -6815,6 +7307,7 @@
       : [];
 
     const manualCount = (window.products || []).length - excelProducts.length;
+    try { localStorage.setItem('coway_ai_previous_excel', JSON.stringify(excelProducts)); } catch (e) { console.warn('이전 엑셀 자료 보관 실패', e); }
     if (excelProducts.length === 0) {
       if (!confirm('삭제할 기존 엑셀 제품이 없어요.\n지금 엑셀 제품을 처음으로 업로드합니다. 계속할까요?')) return;
     } else {
@@ -6990,7 +7483,129 @@
   // ===== 2026년 11월 고객 이벤트 =====
   let monthlyEventIndex = 0;
   let monthlyEventTouchStartX = 0;
+  let monthlyEventTouchStartY = 0;
   let monthlyEventPinching = false;
+  let monthlyEventPinchStartDistance = 0;
+  let monthlyEventPinchStartScale = 1;
+  let monthlyEventScale = 1;
+  let monthlyEventPinchAnchorX = 0;
+  let monthlyEventPinchAnchorY = 0;
+  window.monthlyEventData = {
+    year: new Date().getFullYear(), month: new Date().getMonth() + 1, campaignTitle: '이번 달 코웨이 특별 혜택',
+    promoPrice: 10000, eligibleCategories: ['정수기', '공기청정기', '비데'],
+    notices: ['행사 적용 여부와 세부 조건은 담당자에게 확인해 주세요.']
+  };
+  window.monthlyEventEligibleCategories = new Set(window.monthlyEventData.eligibleCategories);
+
+  const MONTHLY_EVENT_PRODUCT_IMAGES = {
+    '정수기': '아이콘 얼음.png',
+    '공기청정기': '노블.png',
+    '비데': '스스로케어.png',
+    '매트리스': '모던파운데이션.png',
+    '안마의자': '안마의자 페블체어.png',
+    '안마기': '안마의자 페블체어.png',
+    '연수기': '스킨플러스 연수기.png',
+    '의류청정기': '의류청정기.png',
+    '음식물처리기': '음식물 처리기.png',
+    '인덕션': 'w 인덕션.png',
+    '에어컨': '에어컨.png'
+  };
+
+  function getEnglishMonth(month) {
+    return ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'][Number(month) - 1] || 'MONTHLY';
+  }
+
+  function formatMonthlyEventPrice(value) {
+    return `${Math.max(0, Number(value) || 0).toLocaleString('ko-KR')}원`;
+  }
+
+  function applyMonthlyEventData(data) {
+    if (!data || ![1, 2].includes(Number(data.schemaVersion)) || !data.year || !data.month || !data.promoPrice) return false;
+    const categories = Array.isArray(data.eligibleCategories) ? data.eligibleCategories.filter(Boolean).slice(0, 6) : [];
+    if (!categories.length) return false;
+    window.monthlyEventData = { ...window.monthlyEventData, ...data, eligibleCategories: categories };
+    window.monthlyEventEligibleCategories = new Set(categories.map(item => String(item).replace(/\s+/g, '')));
+    const monthEnglish = getEnglishMonth(data.month);
+    const setText = (id, value) => { const el = document.getElementById(id); if (el && value != null) el.textContent = String(value); };
+    setText('monthlyEventBannerYear', data.year);
+    setText('monthlyEventBannerMonth', data.month);
+    setText('monthlyEventBannerKicker', `${monthEnglish} SPECIAL EVENT`);
+    setText('monthlyEventBannerTitle', data.bannerTitle);
+    setText('monthlyEventBannerDescription', data.bannerDescription);
+    setText('monthlyEventEyebrow', `COWAY · ${monthEnglish} ${data.year}`);
+    setText('monthlyEventTitle', data.campaignTitle);
+    setText('monthlyEventBadge', data.badge);
+    setText('monthlyEventHeroLine1', data.heroLine1);
+    setText('monthlyEventHeroEmphasis', data.heroEmphasis);
+    setText('monthlyEventLead', data.lead);
+    setText('monthlyEventNormalPrice', data.normalPriceText);
+    setText('monthlyEventPromoPrice', formatMonthlyEventPrice(data.promoPrice));
+    setText('monthlyEventDuration', data.durationText);
+    setText('monthlyEventCta', data.cta);
+    setText('modalMonthlyEventTitle', `🔥 ${data.month}월 특별 이벤트 적용`);
+    setText('modalMonthlyEventDescription', `체크하면 고객용 월 ${formatMonthlyEventPrice(data.promoPrice)} 화면으로 전환됩니다`);
+    const normalWrap = document.getElementById('monthlyEventNormalPriceWrap');
+    if (normalWrap) normalWrap.style.display = data.normalPriceText ? 'inline-flex' : 'none';
+    const products = document.getElementById('monthlyEventProducts');
+    if (products) products.innerHTML = categories.slice(0, 3).map(category => {
+      const safeCategory = escapeHtml(category);
+      const image = MONTHLY_EVENT_PRODUCT_IMAGES[category] || 'app-icon.png';
+      return `<div class="oct-product"><div class="oct-product-image"><img src="${image}" alt="코웨이 ${safeCategory}"></div><div class="oct-product-name">${safeCategory}</div></div>`;
+    }).join('');
+    const benefits = Array.isArray(data.benefitItems) ? data.benefitItems.slice(0, 3) : [];
+    const benefitsEl = document.getElementById('monthlyEventBenefits');
+    if (benefitsEl && benefits.length) benefitsEl.innerHTML = benefits.map((item, index) => `<div class="oct-step"><b>BENEFIT ${String(index + 1).padStart(2, '0')}</b><span>${escapeHtml(item)}</span></div>`).join('');
+    const productBenefits = Array.isArray(data.productBenefits) ? data.productBenefits.filter(item => item && item.category && item.benefitText) : [];
+    const additionalPromotions = Array.isArray(data.additionalPromotions) ? data.additionalPromotions.filter(item => item && item.title && item.benefitText) : [];
+    const contractRules = Array.isArray(data.contractDurationRules) ? data.contractDurationRules.filter(item => Number(item.contractYears) > 0 && Number(item.benefitMonths) > 0) : [];
+    const exclusions = Array.isArray(data.exclusions) ? data.exclusions.filter(Boolean) : [];
+    const detailWrap = document.getElementById('monthlyEventDetailWrap');
+    const contractRulesEl = document.getElementById('monthlyEventContractRules');
+    const productBenefitsEl = document.getElementById('monthlyEventProductBenefits');
+    const additionalEl = document.getElementById('monthlyEventAdditionalPromotions');
+    const exclusionsEl = document.getElementById('monthlyEventExclusions');
+    const sourcesEl = document.getElementById('monthlyEventSourceLinks');
+    if (detailWrap) detailWrap.style.display = productBenefits.length || additionalPromotions.length || contractRules.length || exclusions.length ? 'block' : 'none';
+    if (contractRulesEl) contractRulesEl.innerHTML = contractRules.length ? `<div class="oct-contract-box"><div class="oct-contract-head">약정별 월 1만원 적용 기간<span>${escapeHtml(data.eventPeriod || '')}</span></div><div class="oct-contract-rules">${contractRules.map(rule => `<div class="oct-contract-rule"><b>${Number(rule.contractYears)}년 약정</b><strong>${Number(rule.benefitMonths)}개월</strong></div>`).join('')}</div></div>` : '';
+    if (productBenefitsEl) productBenefitsEl.innerHTML = productBenefits.map(item => {
+      const duration = Number(item.durationMonths) > 0 ? `${Number(item.durationMonths)}개월` : '';
+      const productNames = Array.isArray(item.productNames) && item.productNames.length ? item.productNames.join(' · ') : '행사 대상 제품';
+      const models = Array.isArray(item.models) && item.models.length ? `모델 ${item.models.join(' · ')}` : '';
+      const condition = Array.isArray(item.conditions) ? item.conditions.join(' · ') : '';
+      const afterPrice = item.afterPriceText ? `행사 종료 후 ${item.afterPriceText}` : '';
+      return `<div class="oct-detail-card"><strong>${escapeHtml(item.category)} · ${escapeHtml(duration)}</strong><em>${escapeHtml(item.benefitText)}</em><small>${escapeHtml([productNames, models, afterPrice, condition].filter(Boolean).join('\n'))}</small></div>`;
+    }).join('');
+    if (additionalEl) additionalEl.innerHTML = additionalPromotions.map(item => {
+      const condition = Array.isArray(item.conditions) ? item.conditions.join(' · ') : '';
+      const models = Array.isArray(item.models) && item.models.length ? `모델 ${item.models.join(' · ')}` : '';
+      return `<div class="oct-extra-item"><b>${escapeHtml(item.title)}</b> · ${escapeHtml(item.benefitText)}${condition ? `<br>${escapeHtml(condition)}` : ''}${models ? `<br>${escapeHtml(models)}` : ''}</div>`;
+    }).join('');
+    const additionalLabel = document.getElementById('monthlyEventAdditionalLabel');
+    if (additionalLabel) additionalLabel.style.display = additionalPromotions.length ? 'block' : 'none';
+    const exclusionLabel = document.getElementById('monthlyEventExclusionLabel');
+    if (exclusionLabel) exclusionLabel.style.display = exclusions.length ? 'block' : 'none';
+    if (exclusionsEl) exclusionsEl.innerHTML = exclusions.map(item => `<li>${escapeHtml(item)}</li>`).join('');
+    const sourceUrls = Array.isArray(data.sourceUrls) ? data.sourceUrls.filter(url => /^https:\/\/(?:[^/]+\.)?coway\.com\//i.test(String(url))).slice(0, 8) : [];
+    if (sourcesEl) sourcesEl.innerHTML = sourceUrls.map((url, index) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">공식 근거 ${index + 1} ↗</a>`).join('');
+    const notices = Array.isArray(data.notices) ? data.notices.filter(Boolean) : [];
+    const noticesEl = document.getElementById('monthlyEventNotices');
+    if (noticesEl && notices.length) noticesEl.innerHTML = notices.map(item => `※ ${escapeHtml(item)}`).join('<br>');
+    const banner = document.getElementById('monthlyEventBanner');
+    if (banner) banner.setAttribute('aria-label', `코웨이 ${data.month}월 고객 특별혜택 크게 보기`);
+    return true;
+  }
+
+  async function loadMonthlyEventData() {
+    try {
+      const response = await fetch(`events/current-month-event.json?v=${Date.now()}`, { cache: 'no-store' });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      if (!applyMonthlyEventData(data)) throw new Error('월간 이벤트 데이터 형식 오류');
+      console.log(`✅ ${data.year}년 ${data.month}월 AI 이벤트 데이터 적용`);
+    } catch (error) {
+      console.warn('월간 이벤트 데이터 로드 실패, 기본 화면을 유지합니다.', error);
+    }
+  }
 
   function renderMonthlyEvent() {
     const slides = document.querySelectorAll('#monthlyEventStage .event-slide');
@@ -7003,6 +7618,8 @@
     const slideCount = document.querySelectorAll('#monthlyEventStage .event-slide').length;
     monthlyEventIndex = Math.max(0, Math.min(Math.max(0, slideCount - 1), Number(startIndex) || 0));
     const stage = document.getElementById('monthlyEventStage');
+    monthlyEventScale = 1;
+    document.querySelectorAll('#monthlyEventStage .event-slide').forEach(slide => { slide.style.zoom = '1'; });
     stage.scrollTo(0, 0);
     renderMonthlyEvent();
     const modal = document.getElementById('monthlyEventModal');
@@ -7023,6 +7640,8 @@
   function moveMonthlyEvent(direction) {
     const count = document.querySelectorAll('#monthlyEventStage .event-slide').length;
     const stage = document.getElementById('monthlyEventStage');
+    monthlyEventScale = 1;
+    document.querySelectorAll('#monthlyEventStage .event-slide').forEach(slide => { slide.style.zoom = '1'; });
     stage.scrollTo(0, 0);
     monthlyEventIndex = (monthlyEventIndex + direction + count) % count;
     renderMonthlyEvent();
@@ -7031,14 +7650,21 @@
   async function captureMonthlyEventImage() {
     const slide = document.querySelector('#monthlyEventStage .event-slide.active');
     if (!slide) throw new Error('이벤트 이미지를 찾을 수 없습니다.');
+    const previousZoom = slide.style.zoom;
+    slide.style.zoom = '1';
     await new Promise(resolve => setTimeout(resolve, 80));
-    return html2canvas(slide, { backgroundColor: '#ffffff', scale: 3.2, logging: false, useCORS: true });
+    try {
+      return await html2canvas(slide, { backgroundColor: '#ffffff', scale: 3.2, logging: false, useCORS: true });
+    } finally {
+      slide.style.zoom = previousZoom || String(monthlyEventScale);
+    }
   }
 
   async function saveMonthlyEventImage() {
     try {
       const canvas = await captureMonthlyEventImage();
-      downloadCanvas(canvas, '코웨이_2026년11월_고객특별혜택.png');
+      const data = window.monthlyEventData || {};
+      downloadCanvas(canvas, `코웨이_${data.year || ''}년${data.month || ''}월_고객특별혜택.png`);
     } catch (error) {
       console.error(error);
       alert('이미지 저장에 실패했습니다.');
@@ -7050,7 +7676,8 @@
       const canvas = await captureMonthlyEventImage();
       const imageData = canvas.toDataURL('image/png');
       if (typeof window.openImageZoom === 'function') {
-        window.openImageZoom(imageData, imageData, '11월 고객 특별 혜택');
+        const data = window.monthlyEventData || {};
+        window.openImageZoom(imageData, imageData, `${data.month || ''}월 고객 특별 혜택`);
         const modal = document.getElementById('imageZoomModal');
         const image = document.getElementById('imageZoomImg');
         modal.classList.add('event-native-zoom', 'event-native-size');
@@ -7092,12 +7719,13 @@
   async function shareMonthlyEventImage() {
     try {
       const canvas = await captureMonthlyEventImage();
-      const fileName = '코웨이_2026년11월_고객특별혜택.png';
+      const data = window.monthlyEventData || {};
+      const fileName = `코웨이_${data.year || ''}년${data.month || ''}월_고객특별혜택.png`;
       canvas.toBlob(async blob => {
         const file = new File([blob], fileName, { type: 'image/png' });
         if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
           try {
-            await navigator.share({ files: [file], title: '코웨이 2026년 11월 고객 특별 혜택' });
+            await navigator.share({ files: [file], title: `코웨이 ${data.year || ''}년 ${data.month || ''}월 고객 특별 혜택` });
           } catch (error) {
             if (error.name !== 'AbortError') downloadCanvas(canvas, fileName);
           }
@@ -7113,6 +7741,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    loadMonthlyEventData();
     const stage = document.getElementById('monthlyEventStage');
     if (!stage) return;
     stage.addEventListener('dblclick', event => {
@@ -7122,16 +7751,47 @@
     });
     stage.addEventListener('touchstart', event => {
       monthlyEventPinching = event.touches.length > 1;
-      if (monthlyEventPinching) return;
+      if (monthlyEventPinching) {
+        const dx = event.touches[0].clientX - event.touches[1].clientX;
+        const dy = event.touches[0].clientY - event.touches[1].clientY;
+        monthlyEventPinchStartDistance = Math.hypot(dx, dy);
+        monthlyEventPinchStartScale = monthlyEventScale;
+        const rect = stage.getBoundingClientRect();
+        const midpointX = (event.touches[0].clientX + event.touches[1].clientX) / 2;
+        const midpointY = (event.touches[0].clientY + event.touches[1].clientY) / 2;
+        monthlyEventPinchAnchorX = (stage.scrollLeft + midpointX - rect.left) / monthlyEventScale;
+        monthlyEventPinchAnchorY = (stage.scrollTop + midpointY - rect.top) / monthlyEventScale;
+        return;
+      }
       monthlyEventTouchStartX = event.changedTouches[0].clientX;
+      monthlyEventTouchStartY = event.changedTouches[0].clientY;
     }, { passive: true });
+    stage.addEventListener('touchmove', event => {
+      if (!monthlyEventPinching || event.touches.length < 2) return;
+      event.preventDefault();
+      const dx = event.touches[0].clientX - event.touches[1].clientX;
+      const dy = event.touches[0].clientY - event.touches[1].clientY;
+      const distance = Math.hypot(dx, dy);
+      if (!monthlyEventPinchStartDistance) return;
+      monthlyEventScale = Math.min(3, Math.max(1, monthlyEventPinchStartScale * distance / monthlyEventPinchStartDistance));
+      const activeSlide = document.querySelector('#monthlyEventStage .event-slide.active');
+      if (activeSlide) {
+        const rect = stage.getBoundingClientRect();
+        const midpointX = (event.touches[0].clientX + event.touches[1].clientX) / 2;
+        const midpointY = (event.touches[0].clientY + event.touches[1].clientY) / 2;
+        activeSlide.style.zoom = monthlyEventScale.toFixed(3);
+        stage.scrollLeft = Math.max(0, monthlyEventPinchAnchorX * monthlyEventScale - (midpointX - rect.left));
+        stage.scrollTop = Math.max(0, monthlyEventPinchAnchorY * monthlyEventScale - (midpointY - rect.top));
+      }
+    }, { passive: false });
     stage.addEventListener('touchend', event => {
       if (monthlyEventPinching) {
         monthlyEventPinching = event.touches.length > 0;
         return;
       }
       const distance = event.changedTouches[0].clientX - monthlyEventTouchStartX;
-      if (Math.abs(distance) > 45) moveMonthlyEvent(distance < 0 ? 1 : -1);
+      const verticalDistance = event.changedTouches[0].clientY - monthlyEventTouchStartY;
+      if (Math.abs(distance) > 45 && Math.abs(distance) > Math.abs(verticalDistance) * 1.2) moveMonthlyEvent(distance < 0 ? 1 : -1);
     }, { passive: false });
   });
 
@@ -7691,6 +8351,23 @@
     let cardPromotionTouchX = 0;
     let cardPromotionTouchY = 0;
 
+    function getKoreaCurrentMonth() {
+      const parts = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric' }).formatToParts(new Date());
+      return Number((parts.find(part => part.type === 'month') || {}).value) || (new Date().getMonth() + 1);
+    }
+
+    function updateCowayCardBenefitsButton() {
+      const button = document.getElementById('cowayCardBenefitsBtn');
+      if (!button) return;
+      const month = getKoreaCurrentMonth();
+      button.textContent = `💳 ${month}월 카드`;
+      button.setAttribute('aria-label', `${month}월 코웨이 카드 혜택 보기`);
+    }
+
+    function openCowayCardBenefits() {
+      window.open('https://coway-m.com/card', '_blank', 'noopener,noreferrer');
+    }
+
     function renderCardPromotionSlider() {
       const item = CARD_PROMOTION_SLIDES[cardPromotionIndex];
       const image = document.getElementById('cardPromotionSliderImage');
@@ -7909,11 +8586,13 @@ https://coway-naeyuk.web.app/care`;
     window.shareCareCard = shareCareCard;
     window.openImageZoom = openImageZoom;
     window.openCardPromotionImage = openCardPromotionImage;
+    window.openCowayCardBenefits = openCowayCardBenefits;
     window.openCardPromotionSlider = openCardPromotionSlider;
     window.renderCardPromotionSlider = renderCardPromotionSlider;
     window.moveCardPromotion = moveCardPromotion;
     window.closeCardPromotionSlider = closeCardPromotionSlider;
     window.closeCardPromotionSliderDirect = closeCardPromotionSliderDirect;
+    updateCowayCardBenefitsButton();
     window.openGiftImage = openGiftImage;
     window.closeImageZoom = closeImageZoom;
     window.fallbackProductThumb = function (imgEl, productName) {
@@ -8022,7 +8701,7 @@ ${getFreeCareApplyMessage()}
     let shareYoutubeShortsLock = false;
 
     const MITE_VIDEO_URL = 'https://youtu.be/terNhLRFTwI?si=vUHTPM7uX6I2kTpd';
-    const YOUTUBE_SHORTS_CHANNEL_URL = 'https://youtube.com/@lux_heaven?si=63Z9FUag7m8JQzIS';
+    const SHORTS_STUDIO_HOMEPAGE_URL = 'https://shorts-studio-comfreec2.web.app/';
     const YOUTUBE_SHORTS_IMAGE_URL = '유튜브쇼츠자동생성기-안내-v3.png';
 
     function getYoutubeShortsMessage() {
@@ -8030,60 +8709,19 @@ ${getFreeCareApplyMessage()}
       const staffName = (staff && staff.name) || '코웨이 담당자';
       return `🎁 저의 고객님들을 위한 특별 혜택
 
-저는 유튜브 쇼츠 제작 전문 서비스를
-별도로 운영하고 있습니다.
+제목만 입력하면 배경 영상·자막·성우 음성을
+자동으로 만들고 유튜브 업로드까지 해주는
+「쇼츠 자동 제작 프로그램」입니다. 🎬
 
-고객님께는 제가 운영하는
-「유튜브 쇼츠 자동 제작 프로그램」의
-무료 사용 라이선스를 제공해 드립니다.
+유사한 솔루션은 시중에서 수백만 원대에 판매되지만,
+저의 고객님께는 무료 사용 라이선스를 드립니다.
+영상 제작에 관심 있는 자녀분께 전달하셔도 됩니다.
 
-만들고 싶은 영상의 제목만 입력하면
-프로그램이 내용에 맞는 배경 영상부터
-자막과 성우 목소리까지 자동으로 입혀
-완성된 쇼츠 영상 하나를 만들어 줍니다. 🎥
+🎬 쇼츠 자동 제작 프로그램
+▶ ${SHORTS_STUDIO_HOMEPAGE_URL}
 
-시중에는 이와 유사한 쇼츠 자동 제작 솔루션이
-수백만 원대에 판매되는 경우도 있습니다.
-
-평소 유튜브 쇼츠 채널을 운영해 보고 싶었지만
-영상 제작이 어렵게 느껴졌던 분이라면
-이번 혜택이 좋은 시작의 기회가 될 수 있습니다.
-
-고객님께서 직접 사용하지 않으셔도 괜찮습니다.
-유튜브나 영상 제작에 관심 있는 자녀분이 계시다면
-이 특별 혜택을 자녀분께 전달해 주세요. 👨‍👩‍👧‍👦
-
-저의 고객님들께는 특별한 감사의 마음을 담아
-쇼츠 자동 제작 프로그램의 무료 사용 라이선스를
-제공해 드립니다. 😊
-
-📌 무료 라이선스를 받아 직접 설치하시면 별도 비용이 없습니다.
-
-설치가 어렵거나 유튜브 계정 연결,
-자동 업로드·자막·성우 음성 등의 초기 설정이 필요하시면
-제가 직접 방문하여 설치부터 사용 방법까지 도와드립니다.
-
-🛠️ 방문 설치·초기 설정 지원: 고객 특별가 5만 원
-✅ 프로그램 설치
-✅ 유튜브 계정 및 자동 업로드 연결
-✅ 자막·성우 음성 초기 설정
-✅ 샘플 영상 제작
-✅ 기본 사용 방법 안내
-
-※ 장거리 방문이나 추가 기기 설정은 사전에 별도로 안내드립니다.
-
-✅ 제목 한 줄만 입력하면 자동 제작
-✅ 배경 영상·자막·성우 음성 자동 생성
-✅ 유튜브 자동 업로드 및 영어 버전 제작 가능
-✅ 처음 사용하시는 분도 간편하게 시작
-
-아래 채널에서 실제 제작 영상을 확인해 보세요.
-▶ ${YOUTUBE_SHORTS_CHANNEL_URL}
-
-고객님 또는 자녀분께서 무료 라이선스를 원하시면
-이 문자로
-“쇼츠 제작”이라고 답장해 주세요.
-확인 후 이용 방법을 자세히 안내해 드리겠습니다.
+원하시면 “쇼츠 제작”이라고 답장해 주세요.
+※ 직접 설치는 무료이며, 방문 설치·초기 설정은 5만 원입니다.
 
 💙 ${staffName} 드림`;
     }
@@ -9378,6 +10016,30 @@ ${MITE_VIDEO_URL}
   // ⚠️ 자동 성능 테스트는 기본 OFF (실제 DOM 필터값 오염 방지)
   // 필요시 콘솔에서 직접: window.runPerfTest(2000)
   console.log('ℹ️ 복합 필터 성능 테스트가 준비되었습니다. 필요시 콘솔에서 window.runPerfTest(2000) 호출.');
+</script>
+
+<script>
+let aiCleanupProposals=[];
+const aiEsc=v=>String(v==null?'':v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const aiProducts=()=>Array.isArray(window.products)?window.products:[];
+const aiIsExcel=p=>p&&(p.source==='excel'||p.source==='coway_excel');
+const aiKey=p=>`${String(p.model||'').replace(/\s/g,'').toUpperCase()}|${String(p.careType||'').replace(/\s/g,'')}|${String(p.contractName||'').replace(/\s/g,'')}`;
+function aiCategory(name=''){const n=String(name).replace(/\s/g,'');if(n.includes('정수기'))return'정수기';if(n.includes('비데'))return'비데';if(n.includes('공기청정')||n.includes('청정기'))return'공기청정기';if(n.includes('제습'))return'제습기';if(n.includes('에어컨')||n.includes('냉난방'))return'에어컨';if(n.includes('안마')||n.includes('마사지'))return'안마의자';if(n.includes('매트리스')||n.includes('침대'))return'침대';if(n.includes('프레임'))return'프레임';if(n.includes('인덕션')||n.includes('전기레인지'))return'인덕션';if(n.includes('연수'))return'연수기';if(n.includes('의류청정'))return'의류청정기';return'기타'}
+function aiOfficialStyleName(name=''){let v=String(name).trim().replace(/^코웨이\s*/,'').replace(/\s+/g,' ');if(typeof addCowayProductSpacing==='function')v=addCowayProductSpacing(v);return v.replace(/([가-힣A-Za-z])(\d+)/g,'$1 $2').replace(/\s+/g,' ').trim()}
+function openAiManager(){document.getElementById('aiManagerModal').classList.add('open');runAiAudit();prepareAiCleanup();renderAiImages();fillAiProductSelects();renderAiReport()}
+function closeAiManager(e){if(e.target===document.getElementById('aiManagerModal'))closeAiManagerDirect()}function closeAiManagerDirect(){document.getElementById('aiManagerModal').classList.remove('open')}
+function switchAiTab(tab){document.querySelectorAll('.ai-tab').forEach(x=>x.classList.toggle('active',x.dataset.aiTab===tab));document.querySelectorAll('.ai-panel').forEach(x=>x.classList.toggle('active',x.id===`aiPanel-${tab}`));if(tab==='discount')renderAiDiscount();if(tab==='message')generateAiCustomerMessage();if(tab==='report')renderAiReport()}
+function runAiAudit(){const all=aiProducts(),excel=all.filter(aiIsExcel),manual=all.filter(p=>!aiIsExcel(p));let prev=[];try{prev=JSON.parse(localStorage.getItem('coway_ai_previous_excel')||'[]')}catch(e){}const cm=new Map(excel.map(p=>[aiKey(p),p])),pm=new Map(prev.map(p=>[aiKey(p),p]));const added=excel.filter(p=>!pm.has(aiKey(p))),removed=prev.filter(p=>!cm.has(aiKey(p))),changed=excel.filter(p=>{const o=pm.get(aiKey(p));return o&&Number(o.rental)!==Number(p.rental)});const seen=new Set(),dups=[];excel.forEach(p=>{const k=aiKey(p)+'|'+Number(p.rental||0);seen.has(k)?dups.push(p):seen.add(k)});const bad=excel.filter(p=>!p.name||!p.model||!(Number(p.rental)>0)||Number(p.rental)>500000),details=[];if(changed.length)details.push(`<h4>💸 렌탈료 변경 ${changed.length}건</h4><div class="ai-list">${changed.slice(0,30).map(p=>{const o=pm.get(aiKey(p));return`<div class="ai-row"><div class="ai-row-main"><b>${aiEsc(p.name)} · ${aiEsc(p.model)}</b><small>${Number(o.rental).toLocaleString()}원 → ${Number(p.rental).toLocaleString()}원</small></div></div>`}).join('')}</div>`);if(bad.length||dups.length)details.push(`<h4 style="margin-top:14px">⚠️ 확인 필요 ${bad.length+dups.length}건</h4><div class="ai-list">${[...bad,...dups].slice(0,30).map(p=>`<div class="ai-row"><div class="ai-row-main"><b>${aiEsc(p.name||'제품명 없음')}</b><small>${aiEsc(p.model||'모델명 없음')} · ${Number(p.rental||0).toLocaleString()}원</small></div></div>`).join('')}</div>`);document.getElementById('aiAuditContent').innerHTML=`<div class="ai-summary-grid"><div class="ai-stat"><strong>${excel.length}</strong><span>현재 엑셀 제품</span></div><div class="ai-stat"><strong>+${added.length}</strong><span>신규</span></div><div class="ai-stat"><strong>-${removed.length}</strong><span>삭제</span></div><div class="ai-stat"><strong>${changed.length}</strong><span>가격 변경</span></div></div>${prev.length?'':'<div class="ai-row">ℹ️ 다음 엑셀 교체부터 전월 비교가 표시됩니다.</div>'}${details.join('')||'<div class="ai-row">✅ 중복·누락·비정상 금액을 발견하지 못했습니다.</div>'}<small style="display:block;margin-top:10px;color:#78869a">수동 등록 ${manual.length}개는 검수 중에도 변경하지 않습니다.</small>`}
+function prepareAiCleanup(){aiCleanupProposals=aiProducts().filter(p=>!aiIsExcel(p)).map(p=>{const name=aiOfficialStyleName(p.name),category=aiCategory(name);return{p,name,category,changed:name!==p.name||((!p.category||p.category==='기타')&&category!=='기타')}}).filter(x=>x.changed);document.getElementById('aiCleanupContent').innerHTML=aiCleanupProposals.length?`<h4>승인 후 반영할 후보 ${aiCleanupProposals.length}건</h4><div class="ai-list">${aiCleanupProposals.map((x,i)=>`<label class="ai-row"><input type="checkbox" class="ai-clean-check" value="${i}" checked><span class="ai-row-main"><b>${aiEsc(x.p.name)} → ${aiEsc(x.name)}</b><small>분류: ${aiEsc(x.p.category||'없음')} → ${aiEsc(x.category)}</small></span></label>`).join('')}</div>`:'<div class="ai-row">✅ 보정이 필요한 수동 등록 상품이 없습니다.</div>'}
+async function applyAiCleanup(){if(!requireAdminPassword())return;const idx=[...document.querySelectorAll('.ai-clean-check:checked')].map(x=>Number(x.value));if(!idx.length){alert('적용할 항목을 선택해주세요.');return}if(!window._firestoreFns){alert('데이터베이스 연결 중입니다.');return}if(!confirm(`선택한 ${idx.length}개 상품의 이름과 분류를 적용할까요?`))return;const{writeBatch,doc}=window._firestoreFns,sel=idx.map(i=>aiCleanupProposals[i]).filter(Boolean);try{for(let i=0;i<sel.length;i+=400){const b=writeBatch(window._db);sel.slice(i,i+400).forEach(x=>b.update(doc(window._db,'products',x.p._id),{name:x.name,category:x.category,updatedAt:Date.now()}));await b.commit()}showToast(`✅ ${sel.length}개 상품을 보정했습니다.`);prepareAiCleanup()}catch(e){console.error(e);alert('보정 적용 실패: '+e.message)}}
+function renderAiImages(){const missing=aiProducts().filter(p=>p.model&&getProductImagePath(p.name,aiIsExcel(p),p.model)==='app-icon.png').slice(0,60);document.getElementById('aiImagesContent').innerHTML=missing.length?`<h4>공식 이미지 확인 필요 ${missing.length}개${missing.length===60?' 이상':''}</h4><div class="ai-list">${missing.map(p=>`<div class="ai-row"><div class="ai-row-main"><b>${aiEsc(p.name)}</b><small>${aiEsc(p.model)}</small></div><button class="ai-secondary" onclick="findOfficialProductImage('${p._id}',this)">공식 이미지 찾기</button></div>`).join('')}</div>`:'<div class="ai-row">✅ 모델명이 있는 제품의 이미지가 모두 연결되어 있습니다.</div>'}
+function fillAiProductSelects(){const list=aiProducts().filter(p=>!aiIsExcel(p)).sort((a,b)=>String(a.name).localeCompare(String(b.name),'ko')),html=list.map(p=>`<option value="${aiEsc(p._id)}">${aiEsc(p.name)}${p.model?' · '+aiEsc(p.model):''}</option>`).join('');['aiDiscountProduct','aiMessageProduct'].forEach(id=>{const e=document.getElementById(id),old=e.value;e.innerHTML=html;if([...e.options].some(o=>o.value===old))e.value=old})}function aiSelected(id){const k=document.getElementById(id)?.value;return aiProducts().find(p=>p._id===k)}
+function aiEventEligible(raw){const set=window.monthlyEventEligibleCategories||new Set((window.monthlyEventData?.eligibleCategories||window.monthlyEventData?.categories||[]).map(x=>String(x).replace(/\s/g,''))),category=String(raw.category||'').replace(/\s/g,''),name=String(raw.name||'').replace(/\s/g,'');return set.has(category)||[...set].some(x=>name.includes(String(x)))}
+function renderAiDiscount(){const raw=aiSelected('aiDiscountProduct'),el=document.getElementById('aiDiscountContent');if(!raw){el.innerHTML='<div class="ai-row">수동 등록 제품이 없습니다.</div>';return}const base=calcProduct(raw,false),card=calcProduct(raw,true),ev=window.monthlyEventData||{},eligible=aiEventEligible(raw),price=Number(ev.promoPrice)||10000,opts=[{name:'기본 할인 적용',price:base.finalAmt,note:'카드 할인 제외'},{name:'제휴카드까지 적용',price:card.finalAmt,note:`카드 할인 ${Number(raw.card||0).toLocaleString()}원 포함`}];if(eligible)opts.push({name:`${Number(ev.month)||new Date().getMonth()+1}월 이벤트`,price,note:'행사 기간 및 조건 확인 필요'});opts.sort((a,b)=>a.price-b.price);el.innerHTML=`<div class="ai-highlight">추천 조합<strong>${aiEsc(opts[0].name)} · 월 ${opts[0].price.toLocaleString()}원</strong><small>${aiEsc(opts[0].note)}</small></div><div class="ai-list" style="margin-top:10px">${opts.map((o,i)=>`<div class="ai-row"><div class="ai-row-main"><b>${i+1}. ${aiEsc(o.name)} — 월 ${o.price.toLocaleString()}원</b><small>${aiEsc(o.note)}</small></div></div>`).join('')}</div><small style="display:block;margin-top:10px;color:#77859a">금액은 기존 계산 로직으로 산출하고 설명만 정리합니다.</small>`}
+function generateAiCustomerMessage(){const raw=aiSelected('aiMessageProduct'),out=document.getElementById('aiMessageText');if(!raw){out.value='';return}const p=calcProduct(raw,true),tone=document.getElementById('aiMessageTone').value,ev=window.monthlyEventData||{},eligible=aiEventEligible(raw),month=Number(ev.month)||new Date().getMonth()+1,promo=Number(ev.promoPrice)||10000,benefit=eligible?`이번 ${month}월 행사 적용 시 월 ${promo.toLocaleString()}원에 이용할 수 있는 대상 제품입니다.`:`현재 계산 기준 제휴카드 적용 시 월 ${p.finalAmt.toLocaleString()}원입니다.`;if(tone==='child')out.value=`부모님께 필요한 코웨이 ${raw.name} 혜택을 안내드립니다.\n${benefit}\n부모님과 상의해 보시고 궁금한 점은 편하게 연락 주세요.\n※ 세부 조건은 상담 시 확인해 드립니다.`;else if(tone==='kind')out.value=`안녕하세요, 고객님 😊\n관심 가져주신 코웨이 ${raw.name} 혜택 안내드립니다.\n\n${benefit}\n고객님께 가장 유리한 할인 조합으로 자세히 안내해 드리겠습니다.\n※ 행사 조건에 따라 금액이 달라질 수 있습니다.`;else out.value=`[코웨이 ${raw.name} 혜택]\n${benefit}\n가장 유리한 할인 조건은 상담 시 확인해 드립니다.`}
+async function copyAiText(t,m){try{await navigator.clipboard.writeText(t);showToast(m)}catch(e){prompt('아래 문구를 복사해주세요.',t)}}function copyAiMessage(){copyAiText(document.getElementById('aiMessageText').value,'✅ 고객 안내 문구를 복사했습니다.')}function shareAiMessage(){const t=document.getElementById('aiMessageText').value;if(navigator.share)navigator.share({text:t}).catch(()=>{});else location.href='sms:?body='+encodeURIComponent(t)}
+function renderAiReport(){const ev=window.monthlyEventData||{},all=aiProducts(),excel=all.filter(aiIsExcel),manual=all.filter(p=>!aiIsExcel(p)),cats=[...(ev.categories||[])];let prev=[];try{prev=JSON.parse(localStorage.getItem('coway_ai_previous_excel')||'[]')}catch(e){}const pm=new Map(prev.map(p=>[aiKey(p),p])),changed=excel.filter(p=>{const o=pm.get(aiKey(p));return o&&Number(o.rental)!==Number(p.rental)}).length,report=`[${ev.year||new Date().getFullYear()}년 ${ev.month||new Date().getMonth()+1}월 코웨이 운영 요약]\n\n• 핵심 행사: ${ev.title||'월간 특별 혜택'}\n• 행사 금액: 월 ${Number(ev.promoPrice||10000).toLocaleString()}원\n• 적용 품목: ${cats.join(' · ')||'공식 행사 페이지 확인'}\n• 현재 엑셀 상품: ${excel.length}개\n• 수동 등록 상품: ${manual.length}개\n• 전월 대비 가격 변경: ${changed}건\n\n고객 강조 문구\n“${ev.heroTitle||'이번 달 특별 혜택을 확인해 보세요.'}”\n\n※ 실제 적용 대상과 세부 조건은 공식 행사 및 상담 단계에서 최종 확인합니다.`;const el=document.getElementById('aiReportContent');el.innerHTML=`<div style="white-space:pre-wrap;line-height:1.65;font-size:.82rem">${aiEsc(report)}</div>`;el.dataset.text=report}function copyAiReport(){copyAiText(document.getElementById('aiReportContent').dataset.text||'','✅ 월초 보고서를 복사했습니다.')}
+Object.assign(window,{openAiManager,closeAiManager,closeAiManagerDirect,switchAiTab,runAiAudit,prepareAiCleanup,applyAiCleanup,renderAiImages,renderAiDiscount,generateAiCustomerMessage,copyAiMessage,shareAiMessage,copyAiReport});
 </script>
 
 <script>

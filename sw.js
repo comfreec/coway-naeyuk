@@ -1,4 +1,4 @@
-const CACHE_NAME = 'coway-naeyuk-v11';
+const CACHE_NAME = 'coway-naeyuk-v12';
 const FILES_TO_CACHE = [
   '/',
   '/index.html',
@@ -73,6 +73,8 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
+  // Let the browser keep display requests and CORS reads of external images separate.
+  if (new URL(event.request.url).origin !== self.location.origin) return;
   console.log('[ServiceWorker] Fetch', event.request.url, event.request.mode);
   
   // 1. 네비게이션 요청: 네트워크 우선, 캐시 폴백

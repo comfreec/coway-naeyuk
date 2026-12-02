@@ -2,5 +2,11 @@
 .vscode/
 node_modules/
 *.log
+automation/logs/
+__pycache__/
+events/cache/
+events/ai-monthly-event-report.json
+events/ai-monthly-event-draft.json
+.codex-attachments/
 .codex-remote-attachments/
 .config/
