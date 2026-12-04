@@ -15,10 +15,22 @@
   "durationText": "환경가전 최대 12개월 · BEREX 대상 제품 최대 24개월",
   "eventPeriod": "2026년 10월 29일 ~ 2026년 12월 29일",
   "contractDurationRules": [
-    { "contractYears": 3, "benefitMonths": 3 },
-    { "contractYears": 5, "benefitMonths": 6 },
-    { "contractYears": 6, "benefitMonths": 9 },
-    { "contractYears": 7, "benefitMonths": 12 }
+    {
+      "contractYears": 3,
+      "benefitMonths": 3
+    },
+    {
+      "contractYears": 5,
+      "benefitMonths": 6
+    },
+    {
+      "contractYears": 6,
+      "benefitMonths": 9
+    },
+    {
+      "contractYears": 7,
+      "benefitMonths": 12
+    }
   ],
   "eligibleCategories": [
     "정수기",
@@ -36,8 +48,16 @@
   "productBenefits": [
     {
       "category": "정수기",
-      "productNames": ["아이콘 정수기 3", "아이콘 정수기 2"],
-      "models": ["CP-7211N", "CHP-7211N", "CP-7220N", "CHP-7220N"],
+      "productNames": [
+        "아이콘 정수기 3",
+        "아이콘 정수기 2"
+      ],
+      "models": [
+        "CP-7211N",
+        "CHP-7211N",
+        "CP-7220N",
+        "CHP-7220N"
+      ],
       "matchCategory": false,
       "benefitType": "monthly_price",
       "benefitText": "행사 대상 제품 월 렌탈료 10,000원",
@@ -45,25 +65,46 @@
       "discountAmount": 0,
       "durationMonths": 12,
       "afterPriceText": "제품별 정상 렌탈료 적용",
-      "conditions": ["신규 렌탈", "3년 3개월·5년 6개월·6년 9개월·7년 12개월"],
+      "conditions": [
+        "신규 렌탈",
+        "3년 3개월·5년 6개월·6년 9개월·7년 12개월"
+      ],
       "sourceUrl": "https://m.coway.com/event/detail?eventno=408"
     },
     {
       "category": "비데",
-      "productNames": ["더블케어 비데", "더매너 비데", "컴팩트 비데", "스타일 비데"],
-      "models": ["BAS37-D", "BAS50-A", "BAS25-C", "BAS47-BE", "BAS40-B", "BAS41-B_PK"],
+      "productNames": [
+        "더블케어 비데",
+        "더매너 비데",
+        "컴팩트 비데",
+        "스타일 비데"
+      ],
+      "models": [
+        "BAS37-D",
+        "BAS50-A",
+        "BAS25-C",
+        "BAS47-BE",
+        "BAS40-B",
+        "BAS41-B_PK"
+      ],
       "benefitType": "monthly_price",
       "benefitText": "코웨이 비데 전제품 월 렌탈료 10,000원",
       "promoPrice": 10000,
       "discountAmount": 0,
       "durationMonths": 12,
       "afterPriceText": "모델별 정상 렌탈료 적용",
-      "conditions": ["신규 렌탈", "약정 조건에 따라 최대 12개월"],
+      "conditions": [
+        "신규 렌탈",
+        "약정 조건에 따라 최대 12개월"
+      ],
       "sourceUrl": "https://www.coway.com/product/bidet-softener/all/lulu-bidet"
     },
     {
       "category": "공기청정기",
-      "productNames": ["스퀘어핏 공기청정기", "행사 대상 공기청정기"],
+      "productNames": [
+        "스퀘어핏 공기청정기",
+        "행사 대상 공기청정기"
+      ],
       "models": [],
       "benefitType": "monthly_price",
       "benefitText": "행사 대상 제품 월 렌탈료 10,000원",
@@ -71,12 +112,17 @@
       "discountAmount": 0,
       "durationMonths": 12,
       "afterPriceText": "제품별 정상 렌탈료 적용",
-      "conditions": ["신규 렌탈", "약정 조건에 따라 최대 12개월"],
+      "conditions": [
+        "신규 렌탈",
+        "약정 조건에 따라 최대 12개월"
+      ],
       "sourceUrl": "https://m.coway.com/event/detail?eventno=408"
     },
     {
       "category": "안마의자",
-      "productNames": ["BEREX 트리플체어"],
+      "productNames": [
+        "BEREX 트리플체어"
+      ],
       "models": [],
       "benefitType": "monthly_price",
       "benefitText": "행사 대상 트리플체어 월 렌탈료 10,000원",
@@ -84,12 +130,19 @@
       "discountAmount": 0,
       "durationMonths": 24,
       "afterPriceText": "혜택 종료 후 제품별 약정 정상 렌탈료 적용",
-      "conditions": ["신규 렌탈", "대상 모델·약정 조건은 주문 전 확인"],
+      "conditions": [
+        "신규 렌탈",
+        "대상 모델·약정 조건은 주문 전 확인"
+      ],
       "sourceUrl": "https://www.coway.com/product/berex/product"
     },
     {
       "category": "매트리스·프레임",
-      "productNames": ["BEREX S03 매트리스", "BEREX 마이 프레임", "BEREX 어반 프레임"],
+      "productNames": [
+        "BEREX S03 매트리스",
+        "BEREX 마이 프레임",
+        "BEREX 어반 프레임"
+      ],
       "models": [],
       "benefitType": "monthly_price",
       "benefitText": "행사 대상 매트리스·프레임 월 렌탈료 10,000원",
@@ -97,43 +150,118 @@
       "discountAmount": 0,
       "durationMonths": 24,
       "afterPriceText": "혜택 종료 후 제품별 약정 정상 렌탈료 적용",
-      "conditions": ["신규 렌탈", "S03 매트리스·마이 프레임·어반 프레임 대상", "사이즈·프레임 구성·약정별 적용 기간 확인"],
+      "conditions": [
+        "신규 렌탈",
+        "S03 매트리스·마이 프레임·어반 프레임 대상",
+        "사이즈·프레임 구성·약정별 적용 기간 확인"
+      ],
       "sourceUrl": "https://www.coway.com/product/berex-bed/all/all"
+    },
+    {
+      "category": "비데",
+      "productNames": [
+        "스타일 비데 플러스",
+        "컴팩트 비데2",
+        "더블케어 비데"
+      ],
+      "models": [],
+      "matchCategory": false,
+      "exactProductNames": true,
+      "benefitType": "monthly_price",
+      "benefitText": "판매점 고객감사 행사 · 처음 18개월 월 렌탈료 10,000원",
+      "promoPrice": 10000,
+      "durationMonths": 18,
+      "orderStart": "2026-11-27",
+      "orderEnd": "2026-12-29",
+      "contractYears": [
+        5,
+        6,
+        7
+      ],
+      "afterPriceText": "혜택 종료 후 제품별 정상 렌탈료 청구",
+      "conditions": [
+        "신규 렌탈 주문 기간 2026-11-27 ~ 2026-12-29",
+        "판매점 공지 기준 · 지정 모델·색상 및 재고는 주문 전 확인"
+      ],
+      "sourceUrl": "https://www.ddorent.com/event_view.asp?idx=145",
+      "retailerPromotion": true
     }
   ],
   "additionalPromotions": [
     {
       "title": "첫만남 플러스",
       "benefitText": "최근 6개월 코웨이 관리 이력이 없는 정수기 신규 고객은 혜택 기간 3개월 추가",
-      "conditions": ["정수기 대상", "타사보상과 중복 불가"],
+      "conditions": [
+        "정수기 대상",
+        "타사보상과 중복 불가"
+      ],
       "sourceUrl": "https://m.coway.com/event/detail?eventno=407"
     },
     {
       "title": "타사 정수기 보상 더블 할인",
       "type": "water_purifier_trade_in",
-      "models": ["CP-7211N", "CHP-7211N", "CP-7220N", "CHP-7220N", "CHP-7212N", "CHP-8210N", "CP-8200N", "CHP-8200N", "CP-8310L", "CHP-8310L", "CP-3140N", "CHP-3140N", "CP-6340L", "CHP-6340L", "CHP-1111N", "CHP-1112N", "CHP-5711L", "CHP-5711R", "CHP-5730L", "CHP-5730R", "CHP-5730NL", "CHP-5730NR"],
+      "models": [
+        "CP-7211N",
+        "CHP-7211N",
+        "CP-7220N",
+        "CHP-7220N",
+        "CHP-7212N",
+        "CHP-8210N",
+        "CP-8200N",
+        "CHP-8200N",
+        "CP-8310L",
+        "CHP-8310L",
+        "CP-3140N",
+        "CHP-3140N",
+        "CP-6340L",
+        "CHP-6340L",
+        "CHP-1111N",
+        "CHP-1112N",
+        "CHP-5711L",
+        "CHP-5711R",
+        "CHP-5730L",
+        "CHP-5730R",
+        "CHP-5730NL",
+        "CHP-5730NR"
+      ],
       "benefitText": "렌탈료 10% 할인 및 첫 12개월 월 20,000원 추가 할인 (총 240,000원)",
-      "conditions": ["타사 정수기 사용 고객의 대상 모델 신규 렌탈", "첫만남 플러스와 중복 불가"],
+      "conditions": [
+        "타사 정수기 사용 고객의 대상 모델 신규 렌탈",
+        "첫만남 플러스와 중복 불가"
+      ],
       "sourceUrl": "https://promo.coway.com/"
     },
     {
       "title": "타사 정수기 보상 더블 할인",
       "type": "water_purifier_trade_in",
-      "models": ["CHPI-5801L", "CHPI-620L", "CHPI-5820L"],
+      "models": [
+        "CHPI-5801L",
+        "CHPI-620L",
+        "CHPI-5820L"
+      ],
       "benefitText": "렌탈료 10% 할인 및 첫 12개월 월 10,000원 추가 할인 (총 120,000원)",
-      "conditions": ["타사 정수기 사용 고객의 대상 모델 신규 렌탈", "첫만남 플러스와 중복 불가"],
+      "conditions": [
+        "타사 정수기 사용 고객의 대상 모델 신규 렌탈",
+        "첫만남 플러스와 중복 불가"
+      ],
       "sourceUrl": "https://promo.coway.com/"
     },
     {
       "title": "패키지 추가 혜택",
       "benefitText": "2대 이상 함께 렌탈하면 패키지 렌탈료 10% 추가 할인",
-      "conditions": ["패키지 대상 조합", "만원·반값 행사와 중복 여부 주문 전 확인"],
+      "conditions": [
+        "패키지 대상 조합",
+        "만원·반값 행사와 중복 여부 주문 전 확인"
+      ],
       "sourceUrl": "https://m.coway.com/event/detail?eventno=411"
     },
     {
       "title": "코웨이 멤버스클럽 제휴 혜택",
       "benefitText": "핑크퐁플러스 이용권과 이사 서비스 할인 등 12월 제휴 혜택 제공",
-      "conditions": ["혜택별 대상·신청 기간 확인", "공식 이벤트 페이지에서 세부 조건 확인"],
+      "conditions": [
+        "혜택별 대상·신청 기간 확인",
+        "공식 이벤트 페이지에서 세부 조건 확인"
+      ],
       "sourceUrl": "https://m.coway.com/event/detail?eventno=412"
     }
   ],
@@ -159,7 +287,8 @@
     "https://m.coway.com/event/detail?eventno=411",
     "https://www.coway.com/product/bidet-softener/all/lulu-bidet",
     "https://www.coway.com/product/berex/product",
-    "https://www.coway.com/product/berex-bed/all/all"
+    "https://www.coway.com/product/berex-bed/all/all",
+    "https://www.ddorent.com/event_view.asp?idx=145"
   ],
   "confidence": 0.95,
   "evidenceSummary": "공식 이벤트와 환경가전·BEREX 제품군 페이지를 구분해 반영했습니다. 환경가전 최대 12개월 혜택과 BEREX 대상 제품 최대 24개월 혜택, 카드 24개월 무이자 문구를 서로 다른 조건으로 관리합니다.",

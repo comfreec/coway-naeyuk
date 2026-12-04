@@ -15,6 +15,8 @@ const EVIDENCE_CACHE_DIR = path.join(ROOT, 'events', 'cache', 'image-evidence');
 const publish = process.argv.includes('--publish');
 const validateOnly = process.argv.includes('--validate-only');
 const diagnoseQuota = process.argv.includes('--diagnose-quota');
+const refreshRetailer = process.argv.includes('--refresh-retailer');
+const RETAILER_ORIGIN = 'https://www.ddorent.com';
 
 function readGeminiSettings() {
   const configPath = process.env.YOUTUBE_AUTO_CONFIG || DEFAULT_CONFIG;
@@ -353,6 +355,75 @@ async function fetchOfficialPageEvidence() {
     } catch (_) { return null; }
   }));
   return [...pages.filter(Boolean), ...productPages.filter(Boolean)];
+}
+
+async function collectRetailerBenefits(target) {
+  const read = async url => {
+    const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
+    if (!response.ok || new URL(response.url).origin !== RETAILER_ORIGIN) throw new Error(`판매점 행사 원본을 읽지 못했습니다: ${url}`);
+    return response.text();
+  };
+  const listing = await read(`${RETAILER_ORIGIN}/event.asp`);
+  const campaign = [...listing.matchAll(/<a\b[^>]*href=["']([^"']*event_view\.asp\?idx=\d+)["'][^>]*>([\s\S]*?)<\/a>/gi)]
+    .filter(([, , body]) => /고객\s*감사|고객감사/.test(body))
+    .map(([, href, body]) => ({
+      url: new URL(href, RETAILER_ORIGIN).href,
+      dates: body.match(/(\d{4})\.(\d{1,2})\.(\d{1,2})\s*~\s*(?:(\d{4})\.)?(\d{1,2})\.(\d{1,2})/)
+    })).find(({ dates }) => {
+      if (!dates) return false;
+      const [, year, startMonth, startDay, endYear, endMonth, endDay] = dates;
+      const start = +year * 10000 + +startMonth * 100 + +startDay;
+      const finishYear = endYear ? +endYear : +year + Number(+endMonth < +startMonth);
+      const end = finishYear * 10000 + +endMonth * 100 + +endDay;
+      const bounds = monthBounds(target);
+      return start <= bounds.end && end >= bounds.start;
+    });
+  if (!campaign || new URL(campaign.url).origin !== RETAILER_ORIGIN) return [];
+  const [detailHtml, faqHtml] = await Promise.all([read(campaign.url), read(`${RETAILER_ORIGIN}/faq.asp`)]);
+  const detail = detailHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const terms = detail.match(/비데는\s*(\d+)\s*년\s*[~～–-]\s*(\d+)\s*년\s*약정만/);
+  const duration = detail.match(/비데는\s*(?:처음\s*)?(\d+)\s*개월\s*동안\s*렌탈료(?:가|를)\s*월\s*([\d,]+)\s*원/);
+  if (!terms || !duration) throw new Error('판매점 고객감사 행사에서 비데 기간·렌탈료·약정을 대조하지 못했습니다.');
+  const months = Number(duration[1]);
+  const price = Number(duration[2].replace(/,/g, ''));
+  const namesRow = [...faqHtml.matchAll(/<li>\s*<strong>(\d+)\s*개월\s*월\s*(\d+)\s*만원\s*:<\/strong>\s*([^<]+)<\/li>/gi)]
+    .find(([, rowMonths, amount, products]) =>
+      Number(rowMonths) === months && Number(amount) * 10000 === price && /비데/.test(products) &&
+      new RegExp(`${terms[1]}년\\s*[~～–-]\\s*${terms[2]}년`).test(products));
+  if (!namesRow) throw new Error('판매점 행사 상세와 FAQ에서 비데 대상 제품을 교차 확인하지 못했습니다.');
+  const [, startYear, startMonth, startDay, endYear, endMonth, endDay] = campaign.dates;
+  const formatDate = (year, month, day) => `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+  const orderStart = formatDate(startYear, startMonth, startDay);
+  const orderEnd = formatDate(endYear || Number(startYear) + Number(+endMonth < +startMonth), endMonth, endDay);
+  const condition = namesRow[3].split('(')[0];
+  const productNames = condition.split(/[·,]/).map(name => name.trim()).filter(name => name.includes('비데'));
+  if (!productNames.length) throw new Error('판매점 고객감사 행사에서 비데 제품명을 확인하지 못했습니다.');
+  return [{
+    category: '비데',
+    productNames,
+    models: [],
+    matchCategory: false,
+    exactProductNames: true,
+    benefitType: 'monthly_price',
+    benefitText: `판매점 고객감사 행사 · 처음 ${months}개월 월 렌탈료 ${price.toLocaleString('ko-KR')}원`,
+    promoPrice: price,
+    durationMonths: months,
+    orderStart,
+    orderEnd,
+    contractYears: Array.from({ length: Number(terms[2]) - Number(terms[1]) + 1 }, (_, index) => Number(terms[1]) + index),
+    afterPriceText: '혜택 종료 후 제품별 정상 렌탈료 청구',
+    conditions: [`신규 렌탈 주문 기간 ${orderStart} ~ ${orderEnd}`, '판매점 공지 기준 · 지정 모델·색상 및 재고는 주문 전 확인'],
+    sourceUrl: campaign.url,
+    retailerPromotion: true
+  }];
+}
+
+function mergeRetailerBenefits(data, benefits) {
+  return {
+    ...data,
+    productBenefits: [...(data.productBenefits || []).filter(benefit => !benefit.retailerPromotion), ...benefits],
+    sourceUrls: [...new Set([...(data.sourceUrls || []).filter(url => !String(url).startsWith(RETAILER_ORIGIN + '/')), ...benefits.map(benefit => benefit.sourceUrl)])]
+  };
 }
 
 async function discoverOfficialCowayEvent(target) {
@@ -846,6 +917,16 @@ async function diagnoseGeminiQuota(settings) {
 
 async function main() {
   const target = targetMonth();
+  if (refreshRetailer) {
+    const active = JSON.parse(fs.readFileSync(ACTIVE_PATH, 'utf8'));
+    validateEvent(active, target, { requireConfidence: false });
+    const benefits = await collectRetailerBenefits(target);
+    if (!benefits.length) throw new Error('이번 달 적용 가능한 판매점 보완 행사가 없습니다.');
+    const updated = mergeRetailerBenefits(active, benefits);
+    writeJson(publish ? ACTIVE_PATH : DRAFT_PATH, publish ? updated : { ...updated, status: 'draft' });
+    console.log(JSON.stringify(benefits.map(({ productNames, promoPrice, durationMonths, contractYears }) => ({ productNames, promoPrice, durationMonths, contractYears }))));
+    return;
+  }
   if (validateOnly) {
     const active = JSON.parse(fs.readFileSync(ACTIVE_PATH, 'utf8'));
     validateEvent(active, { year: Number(active.year), month: Number(active.month) }, { requireConfidence: false });
@@ -859,6 +940,7 @@ async function main() {
   }
   console.log(`Gemini rotation ready: ${settings.keys.length} keys, ${settings.models.length} models`);
   const discovery = await discoverOfficialCowayEvent(target);
+  const retailerBenefits = await collectRetailerBenefits(target);
   const officialEvent = discovery.primary;
   const supportingEvents = discovery.supporting;
   console.log(`Official event selected: #${officialEvent.eventNo} ${officialEvent.title}`);
@@ -973,7 +1055,7 @@ async function main() {
   }
   if (!checked) throw new Error(validationAttempts.at(-1));
   const finalized = {
-    ...checked,
+    ...mergeRetailerBenefits(checked, retailerBenefits),
     schemaVersion: 2,
     status: publish ? 'active' : 'draft',
     analyzedAt: new Date().toISOString(),
