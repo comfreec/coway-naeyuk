@@ -2003,6 +2003,9 @@
     #airQualityPhotoDialog::backdrop { background:#091c32c9; }
     #airQualityPhotoDialog img { display:block; width:100%; height:auto; max-height:65dvh; object-fit:contain; }
     #airQualityPhotoDialog [hidden] { display:none; }
+    .air-health-video { margin:0 0 14px; }
+    .air-health-video button { min-height:44px; padding:8px 14px; border:0; border-radius:9px; background:#9c1828; color:#fff; font:inherit; font-weight:750; cursor:pointer; }
+    .air-health-video iframe { display:block; width:min(100%, 320px); height:clamp(200px, 60dvh, 540px); margin:0 auto; border:0; border-radius:10px; background:#111; }
     .air-health-effects { margin:0; padding:0; list-style:none; }
     .air-health-effects li { display:grid; grid-template-columns:80px minmax(0,1fr); align-items:center; gap:12px; margin:0 0 8px; padding:8px; border-radius:10px; background:#171717; color:#fff; }
     .air-health-effects strong { display:block; margin-bottom:4px; color:#ffdc88; font-size:1.12rem; }
@@ -2602,12 +2605,17 @@
   </div>
 </dialog>
 
-<dialog id="airQualityPhotoDialog" aria-labelledby="airQualityPhotoTitle">
+<dialog id="airQualityPhotoDialog" aria-labelledby="airQualityPhotoTitle" onclose="stopAirQualityVideo()">
   <div class="air-quality-header">
     <h2 id="airQualityPhotoTitle">미세먼지 건강 영향</h2>
     <form method="dialog"><button class="air-quality-close" aria-label="사진 닫기" autofocus>×</button></form>
   </div>
   <div class="air-quality-body">
+    <div class="air-health-video">
+      <button type="button" id="airQualityVideoPlay" onclick="playAirQualityVideo()">▶ 초미세먼지 영향 영상 재생</button>
+      <iframe id="airQualityVideoPlayer" title="초미세먼지가 인체에 미치는 영향 · YouTube Shorts" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
+      <p id="airQualityVideoFallback" class="air-quality-note" hidden><a href="https://www.youtube.com/shorts/GiGHFUXSNYI" target="_blank" rel="noopener">YouTube에서 영상 열기</a></p>
+    </div>
     <img id="airQualityPhotoImage" src="./air-quality-health-original.jpg" alt="미세먼지 노출에 따른 건강 영향을 설명하는 첨부 자료입니다.">
     <ul id="airHealthEffects" class="air-health-effects" hidden>
       <li><span class="air-health-icon" style="--icon-x:-14.8px;--icon-y:-106.4px" aria-hidden="true"></span><div><strong>뇌혈관질환</strong>뇌졸중 · 치매 · 편두통 · 우울증</div></li>
@@ -5559,6 +5567,23 @@
     document.getElementById('airQualityPhotoImage').hidden = showEffects;
     document.getElementById('airHealthEffects').hidden = !showEffects;
     document.getElementById('airQualityPhotoDialog').showModal();
+  }
+
+  function playAirQualityVideo() {
+    const player = document.getElementById('airQualityVideoPlayer');
+    player.hidden = false;
+    player.src = 'https://www.youtube-nocookie.com/embed/GiGHFUXSNYI?autoplay=1&playsinline=1&rel=0';
+    document.getElementById('airQualityVideoPlay').hidden = true;
+    document.getElementById('airQualityVideoFallback').hidden = false;
+    player.focus();
+  }
+
+  function stopAirQualityVideo() {
+    const player = document.getElementById('airQualityVideoPlayer');
+    player.removeAttribute('src');
+    player.hidden = true;
+    document.getElementById('airQualityVideoPlay').hidden = false;
+    document.getElementById('airQualityVideoFallback').hidden = true;
   }
 
   function openAirQualityProducts() {
