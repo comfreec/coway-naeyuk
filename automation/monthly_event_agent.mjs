@@ -167,6 +167,7 @@ ${eventList}
 특히 각 제품군별로 월 1만원, 반값, 할인금액, 적용 개월 수가 서로 다르면 각각 별도 claim으로 기록하세요.
 '최대 18개월 반값', '12개월 월 1만원', '24개월 무이자'처럼 성격이 다른 문구를 합치지 마세요.
 확인되지 않은 값은 추정하지 말고 null 또는 빈 배열로 두세요.
+동시구매 할인은 원문에 정확한 모델 조합, 정률 할인, 약정 할인가 기준이 모두 명시된 경우에만 combinationModels와 combinationConfirmed=true를 기록하세요. 대상 제품 목록, 예시 요금이나 최대 할인율만 확인되면 combinationConfirmed는 false입니다.
 타사 정수기 보상, 첫만남, 패키지와 카드 행사는 별도 claim으로 판독하세요. 타사보상의 10%와 월 정액 추가 할인은 각각 discountRate와 discountAmount에, 최대 24만원 같은 전체 기간 합계는 totalDiscountAmount에 기록합니다. 모델이 없는 대표 배너의 합계에서 월별 금액이나 개월 수를 역산하지 마세요. 금액이나 적용 기간이 다른 모델은 별도 claim으로 구분하고, 1만원 렌탈료는 promoPrice에만 기록합니다.
 
 아래 JSON만 출력하세요.
@@ -185,6 +186,8 @@ ${eventList}
       "discountRate": null,
       "durationMonths": null,
       "contractYears": [],
+      "combinationModels": [],
+      "combinationConfirmed": false,
       "conditions": [],
       "sourceUrl": "코웨이 공식 행사 주소",
       "evidenceQuote": "근거가 되는 짧은 원문"
@@ -386,8 +389,8 @@ async function collectRetailerBenefits(target) {
   if (!terms || !duration) throw new Error('판매점 고객감사 행사에서 비데 기간·렌탈료·약정을 대조하지 못했습니다.');
   const months = Number(duration[1]);
   const price = Number(duration[2].replace(/,/g, ''));
-  const namesRow = [...faqHtml.matchAll(/<li>\s*<strong>(\d+)\s*개월\s*월\s*(\d+)\s*만원\s*:<\/strong>\s*([^<]+)<\/li>/gi)]
-    .find(([, rowMonths, amount, products]) =>
+  const benefitRows = [...faqHtml.matchAll(/<li>\s*<strong>(\d+)\s*개월\s*월\s*(\d+)\s*만원\s*:<\/strong>\s*([^<]+)<\/li>/gi)];
+  const namesRow = benefitRows.find(([, rowMonths, amount, products]) =>
       Number(rowMonths) === months && Number(amount) * 10000 === price && /비데/.test(products) &&
       new RegExp(`${terms[1]}년\\s*[~～–-]\\s*${terms[2]}년`).test(products));
   if (!namesRow) throw new Error('판매점 행사 상세와 FAQ에서 비데 대상 제품을 교차 확인하지 못했습니다.');
@@ -398,24 +401,46 @@ async function collectRetailerBenefits(target) {
   const condition = namesRow[3].split('(')[0];
   const productNames = condition.split(/[·,]/).map(name => name.trim()).filter(name => name.includes('비데'));
   if (!productNames.length) throw new Error('판매점 고객감사 행사에서 비데 제품명을 확인하지 못했습니다.');
-  return [{
-    category: '비데',
-    productNames,
-    models: [],
+  const buildBenefit = (category, names, models, durationMonths, promoPrice, contractYears = []) => ({
+    category,
+    productNames: names,
+    models,
     matchCategory: false,
     exactProductNames: true,
     benefitType: 'monthly_price',
-    benefitText: `판매점 고객감사 행사 · 처음 ${months}개월 월 렌탈료 ${price.toLocaleString('ko-KR')}원`,
-    promoPrice: price,
-    durationMonths: months,
+    benefitText: `판매점 고객감사 행사 · 처음 ${durationMonths}개월 월 렌탈료 ${promoPrice.toLocaleString('ko-KR')}원`,
+    promoPrice,
+    durationMonths,
     orderStart,
     orderEnd,
-    contractYears: Array.from({ length: Number(terms[2]) - Number(terms[1]) + 1 }, (_, index) => Number(terms[1]) + index),
+    contractYears,
     afterPriceText: '혜택 종료 후 제품별 정상 렌탈료 청구',
     conditions: [`신규 렌탈 주문 기간 ${orderStart} ~ ${orderEnd}`, '판매점 공지 기준 · 지정 모델·색상 및 재고는 주문 전 확인'],
     sourceUrl: campaign.url,
     retailerPromotion: true
-  }];
+  });
+  const bidetYears = Array.from({ length: Number(terms[2]) - Number(terms[1]) + 1 }, (_, index) => Number(terms[1]) + index);
+  const benefits = [buildBenefit('비데', productNames, [], months, price, bidetYears)];
+
+  const mattressDuration = detail.match(/매트리스[·ㆍ\s]*프레임(?:은|\s*[—–-])\s*(?:처음\s*)?(\d+)\s*개월\s*(?:동안\s*)?렌탈료(?:가|를)?\s*월\s*([\d,]+)\s*원/);
+  if (!mattressDuration) return benefits;
+  const mattressMonths = Number(mattressDuration[1]);
+  const mattressPrice = Number(mattressDuration[2].replace(/,/g, ''));
+  const mattressRow = benefitRows.find(row =>
+    Number(row[1]) === mattressMonths && Number(row[2]) * 10000 === mattressPrice &&
+    /매트리스/.test(row[3]) && Math.abs(namesRow.index - row.index) < 1500);
+  const mattressNames = mattressRow?.[3].split(',').find(group => group.includes('매트리스'))
+    ?.trim().replace(/\s*매트리스\s*$/, '').split('·').map(name => `${name.trim()} 매트리스`) || [];
+  if (!mattressNames.length) throw new Error('판매점 행사 상세와 FAQ에서 매트리스 대상 제품을 교차 확인하지 못했습니다.');
+
+  const normalizeMattressName = name => String(name || '').replace(/\s/g, '')
+    .replace(/^(?:코웨이|BEREX|비렉스|탑퍼교체)+/i, '').replace(/\([^)]*\)$/, '');
+  const wantedNames = new Set(mattressNames.map(normalizeMattressName));
+  const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'coway_all_products.json'), 'utf8'));
+  const models = [...new Set(catalog.filter(item => wantedNames.has(normalizeMattressName(item.name)))
+    .map(item => String(item.model || '').toUpperCase().replace(/_MEDIUM\(HARD\)$/, '')).filter(Boolean))];
+  benefits.push(buildBenefit('매트리스', mattressNames, models, mattressMonths, mattressPrice));
+  return benefits;
 }
 
 function mergeRetailerBenefits(data, benefits) {
@@ -666,6 +691,15 @@ function eventSourceKey(value) {
   }
 }
 
+function attachKnownOrderDates(item, events) {
+  const source = eventSourceKey(item.sourceUrl);
+  const event = source && events.find(entry => eventSourceKey(entry.url) === source);
+  const format = value => /^\d{8}$/.test(String(value || '')) ? String(value).replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3') : null;
+  const orderStart = format(event?.start);
+  const orderEnd = format(event?.end);
+  return orderStart && orderEnd ? { ...item, orderStart, orderEnd } : item;
+}
+
 function validateBenefitCoverage(data, evidence, officialEvent) {
   const benefits = Array.isArray(data?.productBenefits) ? data.productBenefits : [];
   const promotions = Array.isArray(data?.additionalPromotions) ? data.additionalPromotions : [];
@@ -688,7 +722,8 @@ function validateBenefitCoverage(data, evidence, officialEvent) {
       (claim.contractYears || []).every(year => (item.contractYears || []).some(value => Number(value) === Number(year)))
     );
     const models = (claim.models || []).map(normalizeEventModel).filter(Boolean);
-    const names = (claim.productNames || []).map(value => String(value).replace(/\s+/g, '').toLowerCase()).filter(Boolean);
+    const normalizeName = value => String(value || '').replace(/\s+/g, '').toLowerCase();
+    const names = (claim.productNames || []).map(normalizeName).filter(Boolean);
     const missingModels = models.filter(model => !candidates.some(item => (item.models || []).map(normalizeEventModel).includes(model)));
     const missingNames = names.filter(name => !candidates.some(item =>
       (item.productNames || []).some(value => String(value).replace(/\s+/g, '').toLowerCase() === name)
@@ -696,6 +731,17 @@ function validateBenefitCoverage(data, evidence, officialEvent) {
     if (!candidates.length || missingModels.length || missingNames.length) {
       const details = numericFields.filter(field => Number(claim[field]) > 0).map(field => `${field}=${claim[field]}`);
       errors.push(`#${claim.eventNo} ${category} ${claim.benefitType}: ${[...details, ...missingModels, ...missingNames, claim.benefitText].join(' / ')}`);
+    }
+    if (Array.isArray(claim.conditions) && claim.conditions.length) {
+      for (const item of candidates) {
+        const itemModels = (item.models || []).map(normalizeEventModel).filter(Boolean);
+        const itemNames = (item.productNames || []).map(normalizeName).filter(Boolean);
+        const modelScopeMatches = !models.length || (itemModels.length && itemModels.every(model => models.includes(model)));
+        const nameScopeMatches = !names.length || (itemNames.length && itemNames.every(name => names.includes(name)));
+        if (modelScopeMatches && nameScopeMatches) {
+          item.conditions = [...new Set([...(item.conditions || []), ...claim.conditions].filter(value => typeof value === 'string' && value.trim()))];
+        }
+      }
     }
   }
   if (errors.length) throw new Error(`월간 이벤트 완전성 검증 실패: ${[...new Set(errors)].join(', ')}`);
@@ -735,7 +781,12 @@ function normalizeAnalyzedEvent(data, officialEvent, supportingEvents, target) {
     bannerTitle: String(data.bannerTitle || '').replace(/무조건/g, '행사 대상'),
     bannerDescription: String(data.bannerDescription || '').replace(/무조건/g, '행사 대상'),
     lead: String(data.lead || '').replace(/무조건/g, '행사 대상'),
-    productBenefits: (Array.isArray(data.productBenefits) ? data.productBenefits : []).filter(item => item && item.category && item.benefitText),
+    productBenefits: (Array.isArray(data.productBenefits) ? data.productBenefits : [])
+      .filter(item => item && item.category && item.benefitText)
+      .map(item => ({
+        ...item,
+        matchCategory: item.matchCategory !== false && !item.models?.length && !item.productNames?.length
+      })),
     additionalPromotions: (Array.isArray(data.additionalPromotions) ? data.additionalPromotions : []).filter(item => item && item.title && item.benefitText),
     contractDurationRules: (Array.isArray(data.contractDurationRules) ? data.contractDurationRules : []).filter(item => Number(item?.contractYears) > 0 && Number(item?.benefitMonths) > 0).slice(0, 10),
     exclusions: (Array.isArray(data.exclusions) ? data.exclusions : []).filter(Boolean).slice(0, 15),
@@ -924,7 +975,7 @@ async function main() {
     if (!benefits.length) throw new Error('이번 달 적용 가능한 판매점 보완 행사가 없습니다.');
     const updated = mergeRetailerBenefits(active, benefits);
     writeJson(publish ? ACTIVE_PATH : DRAFT_PATH, publish ? updated : { ...updated, status: 'draft' });
-    console.log(JSON.stringify(benefits.map(({ productNames, promoPrice, durationMonths, contractYears }) => ({ productNames, promoPrice, durationMonths, contractYears }))));
+    console.log(JSON.stringify(benefits.map(({ productNames, models, promoPrice, durationMonths, contractYears }) => ({ productNames, models, promoPrice, durationMonths, contractYears }))));
     return;
   }
   if (validateOnly) {
@@ -1028,6 +1079,20 @@ async function main() {
     unreadableAreas: evidenceRuns.flatMap(run => Array.isArray(run.parsed?.unreadableAreas) ? run.parsed.unreadableAreas : [])
   };
   const extractedEvidence = validateExtractedEvidence(mergedEvidence, evidenceEvents);
+  const packagePromotions = extractedEvidence.claims.filter(claim => claim.benefitType === 'package').map(claim => attachKnownOrderDates({
+    type: 'package', category: claim.category,
+    title: evidenceEvents.find(event => event.eventNo === claim.eventNo)?.title || '패키지 혜택',
+    benefitText: claim.benefitText,
+    productNames: claim.productNames || [], models: claim.models || [],
+    promoPrice: claim.promoPrice, discountAmount: claim.discountAmount, discountRate: claim.discountRate,
+    totalDiscountAmount: claim.totalDiscountAmount, durationMonths: claim.durationMonths,
+    combinationModels: Array.isArray(claim.combinationModels) ? claim.combinationModels : [],
+    combinationConfirmed: claim.combinationConfirmed === true && Number(claim.discountRate) > 0 &&
+      Array.isArray(claim.combinationModels) && claim.combinationModels.length >= 2 &&
+      claim.combinationModels.every(model => normalizeEventModel(model)),
+    contractYears: claim.contractYears || [], conditions: claim.conditions || [], sourceUrl: claim.sourceUrl
+  }, evidenceEvents));
+  const packageSources = new Set(packagePromotions.map(item => eventSourceKey(item.sourceUrl)));
   const prompt = buildPrompt(target, officialEvent, supportingEvents, officialPageEvidence, extractedEvidence);
   const validationAttempts = [];
   let result;
@@ -1040,12 +1105,13 @@ async function main() {
     result = await callGemini(prompt + correction, settings);
     try {
       const parsed = normalizeAnalyzedEvent(parseJson(result.text), officialEvent, supportingEvents, target);
-      if (tradeInPromotions.length) {
-        parsed.additionalPromotions = [
-          ...parsed.additionalPromotions.filter(item => item.type !== 'water_purifier_trade_in'),
-          ...tradeInPromotions
-        ];
-      }
+      parsed.additionalPromotions = [
+        ...parsed.additionalPromotions.filter(item =>
+          !(tradeInPromotions.length && item.type === 'water_purifier_trade_in') &&
+          !(item.type === 'package' && packageSources.has(eventSourceKey(item.sourceUrl)))),
+        ...tradeInPromotions,
+        ...packagePromotions
+      ];
       checked = validateBenefitCoverage(validateEvent(parsed, target), extractedEvidence, officialEvent);
       break;
     } catch (error) {
@@ -1061,6 +1127,7 @@ async function main() {
     analyzedAt: new Date().toISOString(),
     generatedBy: 'gemini-rotation-agent'
   };
+  finalized.productBenefits = finalized.productBenefits.map(item => item.retailerPromotion ? item : attachKnownOrderDates(item, evidenceEvents));
   writeJson(DRAFT_PATH, finalized);
   writeJson(REPORT_PATH, {
     success: true,
@@ -1074,6 +1141,10 @@ async function main() {
     extractedClaimCount: extractedEvidence.claims.length,
     categoryCoverage: extractedEvidence.categoryCoverage,
     unreadableAreas: extractedEvidence.unreadableAreas,
+    sourceCoverage: [officialEvent, ...supportingEvents].map(event => ({
+      eventNo: event.eventNo, title: event.title, url: event.url,
+      status: evidenceEvents.includes(event) ? 'structured_evidence' : 'supporting_text'
+    })),
     sourceUrls: finalized.sourceUrls,
     analyzedAt: finalized.analyzedAt
   });

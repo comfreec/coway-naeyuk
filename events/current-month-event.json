@@ -185,6 +185,38 @@
       ],
       "sourceUrl": "https://www.ddorent.com/event_view.asp?idx=145",
       "retailerPromotion": true
+    },
+    {
+      "category": "매트리스",
+      "productNames": [
+        "프라임 매트리스",
+        "프라임 플러스2 매트리스"
+      ],
+      "models": [
+        "CMK-S03",
+        "CMK-S05",
+        "CMLK-S03",
+        "CMQ-S03",
+        "CMQ-S05",
+        "CMSS-S03",
+        "CMSS-S05"
+      ],
+      "matchCategory": false,
+      "exactProductNames": true,
+      "benefitType": "monthly_price",
+      "benefitText": "판매점 고객감사 행사 · 처음 24개월 월 렌탈료 10,000원",
+      "promoPrice": 10000,
+      "durationMonths": 24,
+      "orderStart": "2026-11-27",
+      "orderEnd": "2026-12-29",
+      "contractYears": [],
+      "afterPriceText": "혜택 종료 후 제품별 정상 렌탈료 청구",
+      "conditions": [
+        "신규 렌탈 주문 기간 2026-11-27 ~ 2026-12-29",
+        "판매점 공지 기준 · 지정 모델·색상 및 재고는 주문 전 확인"
+      ],
+      "sourceUrl": "https://www.ddorent.com/event_view.asp?idx=145",
+      "retailerPromotion": true
     }
   ],
   "additionalPromotions": [

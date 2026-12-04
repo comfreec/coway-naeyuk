@@ -1999,6 +1999,15 @@
     .air-quality-entry small { margin-top:4px; color:#365e62; }
     #airQualityDialog { box-sizing:border-box; width:min(520px, calc(100% - 24px)); max-height:calc(100dvh - 24px); padding:0; border:1px solid #cad6df; border-radius:20px; background:#f5f8fb; color:#172e42; box-shadow:0 20px 75px #08192e60; }
     #airQualityDialog::backdrop { background:#091c32a6; }
+    #airQualityPhotoDialog { box-sizing:border-box; width:min(560px, calc(100% - 24px)); max-height:calc(100dvh - 24px); padding:0; border:1px solid #cad6df; border-radius:20px; background:#f5f8fb; color:#172e42; }
+    #airQualityPhotoDialog::backdrop { background:#091c32c9; }
+    #airQualityPhotoDialog img { display:block; width:100%; height:auto; max-height:65dvh; object-fit:contain; }
+    #airQualityPhotoDialog [hidden] { display:none; }
+    .air-health-effects { margin:0; padding:0; list-style:none; }
+    .air-health-effects li { display:grid; grid-template-columns:80px minmax(0,1fr); align-items:center; gap:12px; margin:0 0 8px; padding:8px; border-radius:10px; background:#171717; color:#fff; }
+    .air-health-effects strong { display:block; margin-bottom:4px; color:#ffdc88; font-size:1.12rem; }
+    .air-health-icon { width:60px; height:64px; justify-self:center; background-image:url("./air-quality-health-effects.jpg"); background-repeat:no-repeat; background-size:512px 213.2px; background-position:var(--icon-x) var(--icon-y); }
+    .air-quality-title-link { display:block; color:inherit; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; }
     .air-quality-header { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:17px 20px; background:#10283e; color:#fff; }
     .air-quality-header h2 { margin:0; font-size:1.35rem; }
     .air-quality-header small { display:block; margin-top:4px; color:#c0d7e8; font-size:.78rem; }
@@ -2021,12 +2030,22 @@
     .air-quality-visual i { position:absolute; z-index:-1; left:var(--particle-x); top:var(--particle-y); width:var(--particle-size, 9px); height:var(--particle-size, 9px); border-radius:50%; background:currentColor; opacity:.4; }
     .air-quality-status[data-level="2"] .air-quality-visual,
     .air-quality-status[data-level="3"] .air-quality-visual { display:flex; }
-    .air-quality-visual span { padding:4px 8px; border-radius:6px; background:#fff9; font-size:.87rem; font-weight:850; }
+    .air-quality-visual a { display:inline-flex; align-items:center; min-height:44px; padding:4px 8px; border-radius:6px; background:#fff9; color:inherit; font-size:.87rem; font-weight:850; text-decoration:underline; text-underline-offset:3px; }
     .air-quality-status[data-level="2"] .air-quality-visual { background:#bc2f2924; }
     .air-quality-status[data-level="2"] .air-quality-visual i { animation:air-particle-rise 3s ease-in-out infinite alternate; animation-delay:var(--particle-delay, 0s); }
     .air-quality-status[data-level="3"] { border:2px solid #620b19; box-shadow:inset 0 0 26px #49000d66; }
     .air-quality-status[data-level="3"] .air-quality-visual { min-height:76px; background:#57081899; }
-    .air-quality-status[data-level="3"] .air-quality-visual span { background:#570818; color:#fff5f6; }
+    .air-quality-status[data-level="3"] .air-quality-visual a { background:#570818; color:#fff5f6; }
+    .air-warning-beacon { position:relative; display:inline-block; flex:none; width:44px; height:43px; margin:0 10px 3px 0; vertical-align:middle; isolation:isolate; --beacon-period:2.8s; }
+    .air-warning-beacon::before { content:""; position:absolute; z-index:-1; inset:-12px; border-radius:50%; background:radial-gradient(ellipse at 62% 37%, #ffb6a880, #ff242c52 34%, transparent 68%); filter:blur(3px); animation:air-beacon-rotate var(--beacon-period) linear infinite; }
+    .air-warning-beacon::after { content:""; position:absolute; bottom:0; left:0; right:0; height:9px; border:1px solid #1f1418; border-radius:3px; background:linear-gradient(#7d686d, #30242a 40%, #161318 85%); box-shadow:0 2px 3px #3b101c80; }
+    .air-beacon-lens { position:absolute; inset:1px 4px 7px; overflow:hidden; isolation:isolate; border:1px solid #ff9c92; border-radius:45% 45% 12% 12% / 32% 32% 10% 10%; background:linear-gradient(90deg,#58040c,#cc1426 24%,#ff5353 51%,#c80c20 74%,#62040d); box-shadow:inset 0 3px 4px #ffd0b999,inset 0 -6px 7px #53020d,0 0 10px #ff30486b; }
+    .air-beacon-lens::before { content:""; position:absolute; inset:-9px; background:conic-gradient(from 25deg, transparent 0deg 205deg, #ff504950 245deg, #ffe7c5 278deg, #ff796463 302deg, transparent 344deg); animation:air-beacon-rotate var(--beacon-period) linear infinite; }
+    .air-beacon-lens::after { content:""; position:absolute; inset:0; background:linear-gradient(120deg,#fff6d055,transparent 33%),repeating-linear-gradient(90deg,transparent 0 4px,#7103133b 4px 5px); }
+    [data-level="3"] .air-warning-beacon { --beacon-period:1.6s; }
+    [data-level="3"] .air-warning-beacon::before { inset:-18px; }
+    @keyframes air-beacon-rotate { to { transform:rotate(1turn); } }
+    @media(prefers-reduced-motion:reduce) { .air-warning-beacon::before, .air-beacon-lens::before { animation:none; } }
     .air-quality-status[data-level="3"] .air-quality-visual i { animation:air-particle-rise 1.4s ease-in-out infinite alternate; animation-delay:var(--particle-delay, 0s); }
     .air-quality-visual i:nth-of-type(1) { --particle-x:8%; --particle-y:62%; --particle-delay:-.5s; }
     .air-quality-visual i:nth-of-type(2) { --particle-x:25%; --particle-y:18%; --particle-delay:-1.2s; --particle-size:13px; }
@@ -2035,7 +2054,7 @@
     .air-quality-visual i:nth-of-type(5) { --particle-x:82%; --particle-y:61%; --particle-delay:-.2s; --particle-size:12px; }
     .air-quality-visual i:nth-of-type(6) { --particle-x:93%; --particle-y:12%; --particle-delay:-1.1s; }
     .air-quality-status[data-level="2"] .air-quality-visual i:nth-of-type(n+5) { display:none; }
-    .air-quality-status .air-quality-emphasis { margin:9px 0; font-size:clamp(1.05rem,4.6vw,1.4rem); font-weight:850; line-height:1.55; text-decoration:underline; text-decoration-thickness:.15em; text-underline-offset:.22em; text-decoration-skip-ink:none; }
+    .air-quality-status .air-quality-emphasis, .air-gas-alert .air-quality-emphasis { margin:9px 0; font-size:clamp(1.05rem,4.6vw,1.4rem); font-weight:850; line-height:1.55; text-decoration:underline; text-decoration-thickness:.15em; text-underline-offset:.22em; text-decoration-skip-ink:none; }
     .air-quality-status[data-level="2"] #airQualityStatusDetails,
     .air-quality-status[data-level="3"] #airQualityStatusDetails { font-size:clamp(1rem,4.4vw,1.22rem); font-weight:850; line-height:1.7; text-decoration:underline; text-decoration-thickness:.15em; text-underline-offset:.23em; }
     .air-quality-status[data-level="2"] #airQualityStatusTitle { transform-origin:left center; animation:air-quality-heartbeat 2.8s ease-in-out infinite; }
@@ -2046,6 +2065,17 @@
     .air-reading-band { margin-top:6px; min-height:1.35em; font-weight:800; }
     .air-reading-band[data-level="2"] { color:#ffdc99; }
     .air-reading-band[data-level="3"] { color:#ffc3ce; }
+    .air-gas-feedback { display:block; margin-top:5px; color:#234d84; font-weight:800; }
+    .air-gas-feedback[data-level="2"], .air-gas-feedback[data-level="3"] { color:#87251e; text-decoration:underline; }
+    .air-quality-status .air-gas-summary { margin:8px 0 0; font-weight:800; }
+    .air-gas-alert { margin:12px 0; padding:14px; border:1px solid currentColor; border-radius:14px; background:#ffe9e7; color:#87251e; }
+    .air-gas-alert[data-level="3"] { background:#8e1627; color:#fff5f6; box-shadow:inset 0 0 24px #49000d66; }
+    .air-gas-alert h3 { margin:0 0 8px; font-size:1.2rem; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; transform-origin:left center; }
+    .air-gas-alert[data-level="2"] h3 { animation:air-quality-heartbeat 2.8s ease-in-out 3; }
+    .air-gas-alert[data-level="3"] h3 { animation:air-quality-heartbeat 1.8s ease-in-out 4; }
+    .air-gas-alert a { color:inherit; }
+    .air-gas-alert .air-quality-emphasis { display:block; }
+    @media(prefers-reduced-motion:reduce) { .air-gas-alert[data-level] h3 { animation:none; } }
     .air-quality-close { min-width:44px; min-height:44px; border:1px solid #50708a; border-radius:10px; background:#253f56; color:#fff; font-size:1.45rem; cursor:pointer; }
     .air-quality-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:14px 0; }
     .air-quality-grid label { display:block; font-size:.82rem; font-weight:700; }
@@ -2055,6 +2085,18 @@
     .air-quality-result span, .air-quality-result small { display:block; }
     .air-quality-result strong { display:block; margin:4px 0; font-size:clamp(1.7rem,7vw,2.45rem); font-variant-numeric:tabular-nums; }
     .air-quality-note { margin:12px 0; font-size:.84rem; line-height:1.55; }
+    .air-quality-health { margin:16px 0; }
+    .air-quality-health img, .air-quality-reference-photo img { display:block; width:100%; height:auto; border-radius:14px; }
+    .air-quality-health a { color:#10535a; }
+    .air-quality-reference { margin:16px 0; }
+    .air-quality-reference table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:clamp(.68rem,3vw,.84rem); font-variant-numeric:tabular-nums; text-align:center; }
+    .air-quality-reference caption { padding:0 0 7px; font-size:.9rem; font-weight:800; text-align:left; }
+    .air-quality-reference caption span { color:#435b70; font-size:.75rem; font-weight:500; }
+    .air-quality-reference th,.air-quality-reference td { padding:7px 2px; border:1px solid #d5dee7; background:#fff; }
+    .air-quality-reference tr > :nth-child(2) { background:#e4f5e9; color:#15533a; }
+    .air-quality-reference tr > :nth-child(3) { background:#eff6db; color:#3d5215; }
+    .air-quality-reference tr > :nth-child(4) { background:#ffefd5; color:#77380b; }
+    .air-quality-reference tr > :nth-child(5) { background:#ffe0df; color:#80212d; }
     .air-quality-actions { position:sticky; bottom:0; display:flex; gap:8px; padding:12px 20px; border-top:1px solid #d9e3ed; background:#f5f8fb; }
     .air-quality-actions button { min-height:44px; padding:9px 12px; border:1px solid #10535a; border-radius:10px; background:white; color:#10535a; cursor:pointer; font-weight:750; }
     .air-quality-actions .air-quality-products { flex:1; background:#10535a; color:white; }
@@ -2496,17 +2538,18 @@
   <div class="air-quality-body">
   <section id="airQualityStatus" class="air-quality-status" aria-live="polite" aria-atomic="true">
     <small id="airQualityReadingSource">현재 실내 측정값 · 참고 구간</small>
-    <strong id="airQualityStatusTitle">측정값을 입력하세요</strong>
+    <a class="air-quality-title-link" href="./air-quality-health-original.jpg" aria-haspopup="dialog" aria-description="미세먼지 영향 사진 보기" onclick="openAirQualityPhoto(event)"><strong id="airQualityStatusTitle">측정값을 입력하세요</strong></a>
     <div id="airQualityScale" class="air-quality-scale" role="group" aria-label="미세먼지 구간별 예시 수치">
-      <button type="button" onclick="showAirQualityExample(10, 20)" aria-label="낮음 예시 수치 입력">낮음</button>
+      <button type="button" onclick="showAirQualityExample(10, 20)" aria-label="좋음 예시 수치 입력">좋음</button>
       <button type="button" onclick="showAirQualityExample(25, 55)" aria-label="보통 예시 수치 입력">보통</button>
-      <button type="button" onclick="showAirQualityExample(50, 120)" aria-label="높음 예시 수치 입력">높음</button>
-      <button type="button" onclick="showAirQualityExample(80, 160)" aria-label="매우 높음 예시 수치 입력">매우 높음</button>
+      <button type="button" onclick="showAirQualityExample(50, 120)" aria-label="나쁨 예시 수치 입력">나쁨</button>
+      <button type="button" onclick="showAirQualityExample(80, 160)" aria-label="매우 나쁨 예시 수치 입력">매우 나쁨</button>
     </div>
-    <div class="air-quality-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span>미세먼지 관리가 필요한 구간</span></div>
+    <div class="air-quality-visual"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="air-warning-beacon" aria-hidden="true"><span class="air-beacon-lens"></span></span><a href="./air-quality-health-effects.jpg" data-show-effects aria-haspopup="dialog" onclick="openAirQualityPhoto(event)">미세먼지 관리가 필요한 구간</a></div>
     <p id="airQualityStatusEmphasis" class="air-quality-emphasis" hidden></p>
     <p id="airQualityStatusDetails" hidden></p>
     <p id="airQualityStatusAction" hidden></p>
+    <p id="airGasSummary" class="air-gas-summary" hidden></p>
   </section>
   <p class="air-quality-note">휴마아이 화면에 나온 숫자를 입력하세요. PM10은 측정했을 때만 입력해 주세요.</p>
   <div class="air-quality-grid">
@@ -2517,12 +2560,64 @@
     <div><span>초미세먼지 PM2.5</span><strong id="airPm25Display">—</strong><small>㎍/㎥</small><small class="air-reading-band" id="airPm25Band"></small></div>
     <div><span>미세먼지 PM10</span><strong id="airPm10Display">—</strong><small>㎍/㎥</small><small class="air-reading-band" id="airPm10Band"></small></div>
   </div>
-  <p class="air-quality-note">측정한 자리와 시점의 수치를 <a href="https://www.airkorea.or.kr/web/dustForecast" target="_blank" rel="noopener">에어코리아 실외 일평균 예보 구간</a>에 대조한 참고 표시입니다.</p>
+  <div class="air-quality-reference">
+    <p class="air-quality-note"><strong>포름알데히드·총휘발성유기화합물</strong><br>측정기에 표시된 mg/m³ 값을 입력하세요. 등급은 첨부 농도표의 참고 구간을 사용합니다.</p>
+    <div class="air-quality-grid">
+      <label for="airHcho">포름알데히드 (HCHO)<input id="airHcho" type="text" inputmode="decimal" placeholder="예: 0.150" aria-describedby="airHchoBand" oninput="updateAirQualityGases()" /><output class="air-gas-feedback" id="airHchoBand" for="airHcho">측정값 대기</output></label>
+      <label for="airTvoc">총휘발성유기화합물 (TVOC)<input id="airTvoc" type="text" inputmode="decimal" placeholder="예: 0.350" aria-describedby="airTvocBand" oninput="updateAirQualityGases()" /><output class="air-gas-feedback" id="airTvocBand" for="airTvoc">측정값 대기</output></label>
+    </div>
+    <section id="airGasAlert" class="air-gas-alert" aria-labelledby="airGasAlertTitle" aria-live="polite" hidden>
+      <h3><span class="air-warning-beacon" aria-hidden="true"><span class="air-beacon-lens"></span></span><span id="airGasAlertTitle"></span></h3>
+      <p id="airHchoWarning" class="air-quality-note" hidden><strong class="air-quality-emphasis">포름알데히드에 노출되면 눈·코·목이 따갑거나 기침이 날 수 있어요.</strong> 새 합판 가구나 최근 시공한 자재를 확인하세요. <a href="https://www.epa.gov/indoor-air-quality-iaq/formaldehydes-impact-indoor-air-quality" target="_blank" rel="noopener">EPA 안내</a></p>
+      <p id="airTvocWarning" class="air-quality-note" hidden><strong class="air-quality-emphasis">휘발성유기화합물은 종류에 따라 눈·코·목을 자극하거나 두통을 일으킬 수 있어요.</strong> 최근 사용한 페인트, 접착제, 세정제를 확인하세요. <a href="https://www.epa.gov/indoor-air-quality-iaq/volatile-organic-compounds-impact-indoor-air-quality" target="_blank" rel="noopener">EPA 안내</a></p>
+      <p class="air-quality-note"><strong class="air-quality-emphasis">의심되는 제품의 사용을 줄이고, 환기한 뒤 같은 자리에서 다시 측정하세요.</strong> 이 등급은 첨부 농도표의 참고 구간입니다.</p>
+    </section>
+    <table>
+      <caption>국내 미세먼지 예보 기준 <span>(㎍/㎥)</span></caption>
+      <thead><tr><th scope="col">항목</th><th scope="col">좋음</th><th scope="col">보통</th><th scope="col">나쁨</th><th scope="col">매우 나쁨</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">PM2.5</th><td>0~15</td><td>16~35</td><td>36~75</td><td>75 초과</td></tr>
+        <tr><th scope="row">PM10</th><td>0~30</td><td>31~80</td><td>81~150</td><td>150 초과</td></tr>
+      </tbody>
+    </table>
+    <p class="air-quality-note">현재 실내 측정값을 <a href="https://www.airkorea.or.kr/web/dustForecast" target="_blank" rel="noopener">에어코리아 실외 일평균 예보 구간</a>에 대조한 참고 표시입니다.</p>
+    <a class="air-quality-reference-photo" href="./air-quality-reference.jpg" target="_blank" rel="noopener">
+      <img src="./air-quality-reference.jpg" width="1280" height="899" alt="첨부 농도표. 미세먼지와 초미세먼지의 국내 예보 구간 및 비교 구간, 포름알데히드와 총휘발성유기화합물의 참고 구간이 표시되어 있습니다.">
+      농도표 크게 보기 (새 탭)
+    </a>
+    <p class="air-quality-note">사진 속 비교 구간과 HCHO·TVOC 수치는 첨부 자료의 참고값입니다. 측정 화면의 상태 표시는 위 국내 미세먼지 예보 구간을 사용합니다.</p>
+  </div>
+  <section class="air-quality-health" aria-label="미세먼지 건강 영향">
+    <a href="./air-quality-health-original.jpg" target="_blank" rel="noopener">
+      <img src="./air-quality-health-original.jpg" width="1147" height="1280" alt="첨부 안내 사진. 미세먼지는 왜 위험한가요? 미세먼지가 우리 몸에 끼치는 영향을 설명하는 자료입니다.">
+      이미지 크게 보기 (새 탭)
+    </a>
+    <p class="air-quality-note">첨부 참고자료입니다. 사진 속 건강 영향은 미세먼지 노출에 관한 일반 정보이며, 위 측정값은 공기 중 먼지 농도를 보여줍니다.</p>
+  </section>
   <p class="air-quality-note"><strong>공기청정기 고르기</strong><br>거실이나 침실 등 설치할 공간의 크기에 맞춰 권장 사용면적과 렌탈료, 관리 방식을 비교해 보세요.</p>
   </div>
   <div class="air-quality-actions">
     <button type="button" onclick="updateAirQualityReadings(true)">측정값 지우기</button>
     <button type="button" class="air-quality-products" onclick="openAirQualityProducts()">공기청정기 보기</button>
+  </div>
+</dialog>
+
+<dialog id="airQualityPhotoDialog" aria-labelledby="airQualityPhotoTitle">
+  <div class="air-quality-header">
+    <h2 id="airQualityPhotoTitle">미세먼지 건강 영향</h2>
+    <form method="dialog"><button class="air-quality-close" aria-label="사진 닫기" autofocus>×</button></form>
+  </div>
+  <div class="air-quality-body">
+    <img id="airQualityPhotoImage" src="./air-quality-health-original.jpg" alt="미세먼지 노출에 따른 건강 영향을 설명하는 첨부 자료입니다.">
+    <ul id="airHealthEffects" class="air-health-effects" hidden>
+      <li><span class="air-health-icon" style="--icon-x:-14.8px;--icon-y:-106.4px" aria-hidden="true"></span><div><strong>뇌혈관질환</strong>뇌졸중 · 치매 · 편두통 · 우울증</div></li>
+      <li><span class="air-health-icon" style="--icon-x:-108.6px;--icon-y:-103.8px" aria-hidden="true"></span><div><strong>호흡기질환</strong>천식 · 기관지염 · 폐기종</div></li>
+      <li><span class="air-health-icon" style="--icon-x:-207.2px;--icon-y:-105px" aria-hidden="true"></span><div><strong>심혈관질환</strong>부정맥 · 심근경색</div></li>
+      <li><span class="air-health-icon" style="--icon-x:-285.6px;--icon-y:-107.2px" aria-hidden="true"></span><div><strong>눈질환</strong>염증 · 가려움증</div></li>
+      <li><span class="air-health-icon" style="--icon-x:-369.4px;--icon-y:-109.2px" aria-hidden="true"></span><div><strong>알레르기성질환</strong>비염 · 후두염</div></li>
+      <li><span class="air-health-icon" style="--icon-x:-453px;--icon-y:-106.6px" aria-hidden="true"></span><div><strong>피부질환</strong>아토피 · 여드름</div></li>
+    </ul>
+    <p class="air-quality-note">사진은 미세먼지 노출에 관한 일반 참고자료입니다.</p>
   </div>
 </dialog>
 
@@ -3567,21 +3662,28 @@
   }
 
   // 엑셀 제품 자동 할인 오버라이드 (카드할인)
+  function getProductBundleRate(raw) {
+    const savedRate = Number(raw.bundleDisc) || 0;
+    const fromExcel = raw.importedFromExcel || raw.source === 'excel' || raw.source === 'coway_excel';
+    return savedRate || (!raw.bundleDiscExplicit && fromExcel && getPrimeMattressModel(raw.model) ? 5 : 0);
+  }
+
   function applyExcelOverride(raw) {
     if (!raw) return raw;
     const wx = { ...raw };
     if (raw.source !== 'excel' && raw.source !== 'coway_excel') return wx;
     // 엑셀 제품: 카드할인 기본 24,000원 (약정/타사보상은 이미 렌탈료에 반영됨)
     if (!(raw.card > 0)) wx.card = 24000;
+    wx.bundleDisc = getProductBundleRate(raw);
     return wx;
   }
 
   function calcProduct(raw, applyCard = true) {
     const { rental=0, contract=0, halfDisc=0, rerentalDisc=0, disc=0,
-            extraDisc=0, bundleDisc=0, multiDisc=0, competitor=0, corasol=0, card=0 } = raw;
+            extraDisc=0, multiDisc=0, competitor=0, corasol=0, card=0 } = raw;
     // 결합할인과 동시구매 할인은 중복 적용 불가.
     // 동시구매 할인이 있으면 저장된 결합할인 값과 관계없이 계산에서 제외한다.
-    const effectiveBundleDisc = multiDisc > 0 ? 0 : bundleDisc;
+    const effectiveBundleDisc = multiDisc > 0 ? 0 : getProductBundleRate(raw);
     const contractAmt     = contract;
     const afterContract   = rental - contractAmt;
     const halfDiscAmt     = Math.round(afterContract * (halfDisc / 100));
@@ -3923,7 +4025,7 @@
       const el = document.getElementById(elId);
       if (el) {
         // 기존 데이터가 없으면 기본값('') 처리
-        el.value = (p[key] !== undefined && p[key] !== null) ? p[key] : '';
+        el.value = key === 'bundleDisc' ? getProductBundleRate(p) : ((p[key] !== undefined && p[key] !== null) ? p[key] : '');
       }
     });
     document.getElementById('editModal').classList.add('open');
@@ -3966,6 +4068,7 @@
         disc:         parseFloat(document.getElementById('e_discountRate').value) || 0,
         extraDisc:    parseFloat(document.getElementById('e_extraDiscountRate').value) || 0,
         bundleDisc:   parseFloat(document.getElementById('e_bundleDiscountRate').value) || 0,
+        bundleDiscExplicit: true,
         multiDisc:    parseFloat(document.getElementById('e_multiDiscountRate').value) || 0,
         competitor:   parseFloat(document.getElementById('e_competitorDiscount').value) || 0,
         card:         parseFloat(document.getElementById('e_cardDiscount').value) || 0,
@@ -4021,6 +4124,7 @@
       .replace(/\(?(?:방문관리|자가관리|셀프관리|방문|자가|셀프)\)?$/, '')
       .replace(/비데/g, '');
     const model = normalize(raw.model);
+    const primeModel = getPrimeMattressModel(raw.model)?.[1]?.toLowerCase();
     const benefits = Array.isArray(data.productBenefits) ? data.productBenefits : [];
     const contractYears = Number(String(raw.contractName || '').match(/(\d+)\s*년/)?.[1])
       || Number(raw.contractYears) || Number(name.match(/(\d+)년/)?.[1]);
@@ -4036,7 +4140,7 @@
         if (!item.exactProductNames) return name.includes(value) || value.includes(name);
         return name === value || (itemCategory === '비데' && category.includes('비데') && bidetName(name) === bidetName(value));
       }) ||
-        models.some(value => value && model && (value === model || getCowayModelBase(value) === getCowayModelBase(model)));
+        models.some(value => value && model && (value === model || value === primeModel || getCowayModelBase(value) === getCowayModelBase(model)));
       const environmentBenefit = ['정수기', '비데', '공기청정기'].some(value => itemCategory.includes(normalize(value)));
       const categoryMatched = itemCategory && category && (category.includes(itemCategory) || itemCategory.includes(category));
       // 환경가전은 제품군 전체 행사가 있어 카테고리 일치를 허용하지만,
@@ -4045,7 +4149,7 @@
       if (itemYears.length && !itemYears.some(year => Number(year) === contractYears)) return { item, priority: 0 };
       if ((item.orderStart && orderDate < item.orderStart) || (item.orderEnd && orderDate > item.orderEnd)) return { item, priority: 0 };
       const priority = productMatched ? 4 : Number(item.matchCategory !== false && environmentBenefit && categoryMatched);
-      return { item, priority: priority ? priority + Number(itemYears.length > 0) : 0 };
+      return { item, priority: priority ? priority + Number(itemYears.length > 0) + Number(Boolean(item.retailerPromotion)) : 0 };
     }).filter(match => match.priority > 0).sort((a, b) => b.priority - a.priority);
     const environmental = ['정수기', '비데', '공기청정기'].some(value => category.includes(normalize(value)));
     const rules = Array.isArray(data.contractDurationRules) ? data.contractDurationRules : [];
@@ -4108,13 +4212,22 @@
     window.renderTable();
   }
 
-  function getMonthlyMultiPurchaseRate() {
+  function getMonthlyMultiPurchaseRate(selected) {
     const promotions = Array.isArray(window.monthlyEventData?.additionalPromotions) ? window.monthlyEventData.additionalPromotions : [];
+    const models = selected.map(product => getPrimeMattressModel(product.model)?.[1] || getCowayModelBase(product.model)).sort();
+    const years = selected.map(product => Number(product.contractYears) ||
+      Number(String(product.contractName || product.name || '').match(/(\d+)\s*년/)?.[1]));
+    if (models.some(model => !model)) return 0;
+    const today = new Date();
+    const orderDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
     for (const item of promotions) {
-      const text = `${item.title || ''} ${item.benefitText || ''} ${(item.conditions || []).join(' ')}`;
-      if (!/동시|패키지|2대\s*이상/.test(text)) continue;
-      const matched = text.match(/(\d+(?:\.\d+)?)\s*%/);
-      if (matched && Number(matched[1]) > 0) return Number(matched[1]);
+      if (item.type !== 'package' || item.combinationConfirmed !== true || !item.orderStart || !item.orderEnd ||
+        orderDate < item.orderStart || orderDate > item.orderEnd ||
+        !Array.isArray(item.combinationModels) || item.combinationModels.length !== models.length) continue;
+      const allowed = item.combinationModels.map(model => getPrimeMattressModel(model)?.[1] || getCowayModelBase(model)).sort();
+      if (item.contractYears?.length && !years.every(year => item.contractYears.some(allowedYear => Number(allowedYear) === year))) continue;
+      const rate = Number(item.discountRate);
+      if (rate > 0 && rate <= 100 && models.every((model, index) => model === allowed[index])) return rate;
     }
     return 0;
   }
@@ -4123,7 +4236,7 @@
     const selected = [...comparisonProductIds].map(id => (window.products || []).find(item => item._id === id)).filter(Boolean);
     if (selected.length < 2) { alert('비교할 제품을 2개 이상 선택해주세요.'); return; }
     const data = window.monthlyEventData || {};
-    const packageRate = getMonthlyMultiPurchaseRate();
+    const packageRate = getMonthlyMultiPurchaseRate(selected);
     let totalBefore = 0;
     let totalAfter = 0;
     const grid = document.getElementById('comparisonGrid');
@@ -4131,7 +4244,9 @@
       const before = calcProduct({ ...raw, multiDisc: 0 });
       // 결합할인과 동시구매 할인은 중복 적용할 수 없다.
       // 동시구매 프로모션을 선택하면 결합할인은 반드시 제외한다.
-      const after = packageRate > 0 ? calcProduct({ ...raw, bundleDisc: 0, multiDisc: packageRate }) : calcProduct(raw);
+      const after = packageRate > 0
+        ? calcProduct({ rental: raw.rental, contract: raw.contract, multiDisc: packageRate }, false)
+        : before;
       totalBefore += before.finalAmt;
       totalAfter += after.finalAmt;
       const packageSaving = Math.max(0, before.finalAmt - after.finalAmt);
@@ -4143,7 +4258,7 @@
     const summary = document.getElementById('comparisonSummary');
     if (summary) {
       summary.classList.toggle('visible', selected.length >= 2);
-      summary.innerHTML = `<div class="comparison-summary-item"><span>선택 제품</span><strong>${selected.length}개</strong></div><div class="comparison-summary-item"><span>개별 구매 합계</span><strong>${fmt(totalBefore)}</strong></div><div class="comparison-summary-item"><span>동시구매 할인</span><strong>${packageRate > 0 ? `${packageRate}% · -${fmt(totalSaving)}` : '이번 달 혜택 없음'}</strong></div><div class="comparison-summary-item accent"><span>최종 월 합계</span><strong>${fmt(totalAfter)}</strong></div><div class="comparison-summary-note">${packageRate > 0 ? `${Number(data.month) || new Date().getMonth() + 1}월 동시구매 ${packageRate}%를 적용했습니다. 등록된 결합할인이 있는 제품도 동시구매 할인과 중복 적용되지 않습니다.` : '현재 월간 이벤트 자료에서 동시구매 할인율을 찾지 못해 등록된 제품 할인만 계산했습니다.'}</div>`;
+      summary.innerHTML = `<div class="comparison-summary-item"><span>선택 제품</span><strong>${selected.length}개</strong></div><div class="comparison-summary-item"><span>개별 구매 합계</span><strong>${fmt(totalBefore)}</strong></div><div class="comparison-summary-item"><span>동시구매 할인</span><strong>${packageRate > 0 ? `${packageRate}% · -${fmt(totalSaving)}` : '적용 조건 확인 필요'}</strong></div><div class="comparison-summary-item accent"><span>최종 월 합계</span><strong>${fmt(totalAfter)}</strong></div><div class="comparison-summary-note">${packageRate > 0 ? `${Number(data.month) || new Date().getMonth() + 1}월 동시구매 ${packageRate}%를 적용했습니다. 등록된 결합할인이 있는 제품도 동시구매 할인과 중복 적용되지 않습니다.` : '선택한 제품의 확인된 개별 할인으로 계산했습니다. 동시구매는 주문 조건을 확인해 주세요.'}</div>`;
     }
     document.getElementById('comparisonModal').classList.add('open');
   }
@@ -4547,9 +4662,8 @@
     const [matchedMonthlySchedule, ...otherMonthlySchedules] = getMonthlyEventSchedules(raw);
     const eventData = window.monthlyEventData || {};
     const tradeIn = getMonthlyWaterPurifierTradeIn(raw, eventData);
-    const waterPurifier = monthlyEventCategory.includes('정수기') || monthlyEventProductName.includes('정수기');
-    const modelRestrictedWaterEvent = waterPurifier && eventData.productBenefits?.some(item => item.category === '정수기' && item.matchCategory === false);
-    const monthlyEventEligible = tradeIn || modelRestrictedWaterEvent
+    const hasStructuredOffers = Array.isArray(eventData.productBenefits);
+    const monthlyEventEligible = hasStructuredOffers || tradeIn
       ? Boolean(tradeIn || matchedMonthlySchedule)
       : environmentalEventCategory
       ? (monthlyCategories.has(monthlyEventCategory) || monthlyEventEligibleByName)
@@ -4586,16 +4700,18 @@
       ].filter(Boolean);
       const eventScheduleText = eventSchedule ? eventDetails(eventSchedule).map(detail => `\n${detail}`).join('') : '';
       const eventScheduleHtml = eventScheduleText ? `<div class="monthly-event-trade-in">${eventDetails(eventSchedule).map(detail => `<div>${escapeHtml(detail)}</div>`).join('')}</div>` : '';
+      const showCombinationNotice = Boolean(otherMonthlySchedules.length || (tradeIn && eventSchedule));
+      const combinationNotice = showCombinationNotice ? '각 혜택은 해당 조건에 따라 적용됩니다. 중복 적용 여부는 주문 전 확인해 주세요.' : '';
       const otherEventHtml = otherMonthlySchedules.map(schedule => `<div class="monthly-event-trade-in"><strong>${escapeHtml(getMonthlyEventBenefitLabel(schedule, eventData))}</strong>${eventDetails(schedule).map(detail => `<div>${escapeHtml(detail)}</div>`).join('')}</div>`).join('');
       const otherEventText = otherMonthlySchedules.map(schedule => `\n\n${[getMonthlyEventBenefitLabel(schedule, eventData), ...eventDetails(schedule)].join('\n')}`).join('');
       const safeName = escapeHtml(p.name || '코웨이 제품');
       const safeImg = String(productImgPath || '').replace(/"/g, '&quot;');
-      document.getElementById('noteContent').innerHTML = `<div class="monthly-event-poster"><div class="monthly-event-kicker">${eventYear} ${getEnglishMonth(eventMonth)} SPECIAL</div><div class="monthly-event-title">🔥 ${eventMonth}월 고객 특별 이벤트</div><div class="monthly-event-product">${safeName}</div><div class="monthly-event-image"><img src="${safeImg}" alt="${safeName}" onerror="window.fallbackProductThumb(this, '${safeName.replace(/'/g, "\\'")}');"></div><div class="monthly-event-lead">이번 달, 이 제품을 특별하게</div>${tradeInOnly ? '' : `<div class="monthly-event-price">${eventHeadline}</div>${eventScheduleHtml}`}${otherEventHtml}${tradeInHtml}<div class="monthly-event-message">부담은 가볍게, 혜택은 확실하게!</div><div class="monthly-event-footnote">※ 행사 적용 여부와 세부 조건은 담당자에게 확인해 주세요.</div></div>`;
+      document.getElementById('noteContent').innerHTML = `<div class="monthly-event-poster"><div class="monthly-event-kicker">${eventYear} ${getEnglishMonth(eventMonth)} SPECIAL</div><div class="monthly-event-title">🔥 ${eventMonth}월 고객 특별 이벤트</div><div class="monthly-event-product">${safeName}</div><div class="monthly-event-image"><img src="${safeImg}" alt="${safeName}" onerror="window.fallbackProductThumb(this, '${safeName.replace(/'/g, "\\'")}');"></div><div class="monthly-event-lead">이번 달, 이 제품을 특별하게</div>${tradeInOnly ? '' : `<div class="monthly-event-price">${eventHeadline}</div>${eventScheduleHtml}`}${otherEventHtml}${tradeInHtml}${combinationNotice ? `<div class="monthly-event-footnote">${escapeHtml(combinationNotice)}</div>` : ''}<div class="monthly-event-message">부담은 가볍게, 혜택은 확실하게!</div><div class="monthly-event-footnote">※ 행사 적용 여부와 세부 조건은 담당자에게 확인해 주세요.</div></div>`;
       const today = new Date().toLocaleDateString('ko-KR');
       document.getElementById('noteStamp').textContent = '작성일 : ' + today;
       const corasolUI = document.getElementById('corasolControlUI');
       if (corasolUI) corasolUI.style.display = 'none';
-      currentSmsText = `🔥 [코웨이 ${eventMonth}월 고객 특별 이벤트] 🔥\n\n제품 : ${p.name}\n\n✨ 이번 달 특별 혜택\n${tradeInOnly ? '' : eventBenefitLabel + eventScheduleText}${otherEventText}${tradeInText}\n\n부담은 가볍게, 혜택은 확실하게!\n\n※ 행사 적용 여부와 세부 조건은 담당자에게 확인해 주세요.\n📅 작성일 : ${today}`;
+      currentSmsText = `🔥 [코웨이 ${eventMonth}월 고객 특별 이벤트] 🔥\n\n제품 : ${p.name}\n\n✨ 이번 달 특별 혜택\n${tradeInOnly ? '' : eventBenefitLabel + eventScheduleText}${otherEventText}${tradeInText}${combinationNotice ? `\n\n${combinationNotice}` : ''}\n\n부담은 가볍게, 혜택은 확실하게!\n\n※ 행사 적용 여부와 세부 조건은 담당자에게 확인해 주세요.\n📅 작성일 : ${today}`;
       return;
     }
 
@@ -5352,8 +5468,9 @@
   }
 
   function updateAirQualityReadings(clear = false, example = false, editedInput = null) {
+    if (clear) updateAirQualityGases(true);
     const thresholds = { airPm25: [15, 35, 75], airPm10: [30, 80, 150] };
-    const labels = ['낮음', '보통', '높음', '매우 높음'];
+    const labels = ['좋음', '보통', '나쁨', '매우 나쁨'];
     const metricNames = { airPm25: '초미세먼지 PM2.5', airPm10: '미세먼지 PM10' };
     let highestBand = -1;
     let highestMetrics = [];
@@ -5377,7 +5494,7 @@
         highestMetrics.push(metricNames[id]);
       }
     }
-    const titles = ['미세먼지 수치 낮음', '미세먼지 수치 보통', '미세먼지 수치 높음', '미세먼지 수치 매우 높음'];
+    const titles = labels.map(label => `미세먼지 수치 ${label}`);
     const details = [
       '지금 측정한 자리에서 미세먼지 수치가 낮게 나타났어요.',
       '지금 측정한 자리에서 미세먼지 수치가 보통 범위에 있어요.',
@@ -5403,6 +5520,45 @@
     action.textContent = highestBand >= 2
       ? '요리·흡연 등 실내 먼지 발생원을 줄이세요. 실외 공기가 좋을 때 환기하고, 공기청정기를 가동한 뒤 같은 자리에서 다시 재보세요.'
       : '';
+  }
+
+  function updateAirQualityGases(clear = false) {
+    const thresholds = { airHcho: [0.100, 0.200, 0.300], airTvoc: [0.300, 0.400, 0.600] };
+    const names = { airHcho: 'HCHO', airTvoc: 'TVOC' };
+    const labels = ['좋음', '보통', '나쁨', '매우 나쁨'];
+    const results = [];
+    let highestBand = -1;
+    for (const [id, limits] of Object.entries(thresholds)) {
+      const input = document.getElementById(id);
+      if (clear) input.value = '';
+      const value = input.value.trim().replace(',', '.');
+      const reading = Number(value);
+      const valid = /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(value) && Number.isFinite(reading);
+      const band = valid ? limits.filter(limit => reading > limit).length : -1;
+      const indicator = document.getElementById(`${id}Band`);
+      indicator.dataset.level = String(band);
+      indicator.textContent = valid ? `${value} mg/m³ · ${labels[band]}` : value ? '0 이상의 숫자를 입력하세요' : '측정값 대기';
+      if (valid) results.push(`${names[id]} ${labels[band]}`);
+      document.getElementById(`${id}Warning`).hidden = band < 2;
+      highestBand = Math.max(highestBand, band);
+    }
+    const summary = document.getElementById('airGasSummary');
+    summary.textContent = results.join(' · ');
+    summary.hidden = results.length === 0;
+    const alert = document.getElementById('airGasAlert');
+    alert.dataset.level = String(highestBand);
+    alert.hidden = highestBand < 2;
+    document.getElementById('airGasAlertTitle').textContent = highestBand === 3
+      ? '매우 나쁨 · 지금 환기하고 발생원을 확인하세요'
+      : '나쁨 · 실내 발생원을 확인하세요';
+  }
+
+  function openAirQualityPhoto(event) {
+    event.preventDefault();
+    const showEffects = event.currentTarget.hasAttribute('data-show-effects');
+    document.getElementById('airQualityPhotoImage').hidden = showEffects;
+    document.getElementById('airHealthEffects').hidden = !showEffects;
+    document.getElementById('airQualityPhotoDialog').showModal();
   }
 
   function openAirQualityProducts() {
@@ -6478,6 +6634,49 @@
     }
   };
 
+  function getPrimeMattressModel(model) {
+    return normalizeCowayModel(model).match(/^(CM(?:LK|K|Q|SS)-S03)(M|H|_MEDIUMHARD|_MEDIUM|_HARD)?$/);
+  }
+
+  async function findPrimeMattressImage(model) {
+    const request = getPrimeMattressModel(model);
+    if (!request) return null;
+    const [, sizeModel, suffix] = request;
+    const productUrl = 'https://www.coway.com/product/detail?prdno=179';
+    const response = await fetch(productUrl, { credentials: 'omit', mode: 'cors' });
+    if (!response.ok) throw new Error(`코웨이 프라임 매트리스 상세 페이지 응답 오류 (${response.status})`);
+    const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const variants = [];
+    for (const script of doc.querySelectorAll('script[type="application/ld+json"]')) {
+      try {
+        const value = JSON.parse(script.textContent);
+        for (const item of Array.isArray(value) ? value : (value['@graph'] || [value])) {
+          if (Array.isArray(item?.hasVariant)) variants.push(...item.hasVariant);
+        }
+      } catch (_) {
+        // 다른 구조화 데이터가 깨져 있어도 나머지 공식 상품 옵션은 확인한다.
+      }
+    }
+    const firmness = suffix === 'H' || suffix === '_HARD' ? ['H']
+      : suffix === 'M' || suffix === '_MEDIUM' ? ['M'] : ['M', 'H', ''];
+    const matchingVariants = firmness.map(code => variants.find(item => normalizeCowayModel(item?.sku) === sizeModel + code)).filter(Boolean);
+    const familyVariants = variants.filter(item =>
+      /^CM(?:LK|K|Q|SS)-S03[MH]?$/.test(normalizeCowayModel(item?.sku)) && !matchingVariants.includes(item));
+    for (const variant of [...matchingVariants, ...familyVariants]) {
+      const imageUrl = Array.isArray(variant?.image) ? variant.image[0] : variant?.image;
+      if (!/^https:\/\/mall\.cowaystatic\.com\//i.test(imageUrl || '')) continue;
+      const optionUrl = new URL(variant.url || productUrl, productUrl);
+      if (optionUrl.origin !== new URL(productUrl).origin || optionUrl.searchParams.get('prdno') !== '179') continue;
+      const sameOption = matchingVariants.includes(variant);
+      return {
+        model: variant.sku, productName: variant.name, imageUrl, score: 100,
+        productUrl: sameOption ? optionUrl.href : productUrl,
+        sourceLabel: sameOption ? '코웨이 공식몰 상세 옵션' : '코웨이 공식몰 프라임 매트리스 대표 이미지'
+      };
+    }
+    throw new Error('코웨이 공식 상세에서 프라임 매트리스 대표 사진을 찾지 못했습니다.');
+  }
+
   window.findOfficialProductImage = async function(id, button) {
     if (!requireAdminPassword()) return;
     const raw = (window.products || []).find(item => item._id === id);
@@ -6487,19 +6686,22 @@
     const originalText = button ? button.textContent : '';
     if (button) { button.disabled = true; button.textContent = '검색 중...'; }
     try {
-      const queryModel = getCowayModelBase(model) || normalizeCowayModel(model);
-      const apiUrl = `https://www.coway.com/core/fproduct/list?pageSize=12&pageNumber=1&sortkey=SALES&filterFl=N&schtxt=${encodeURIComponent(queryModel)}`;
-      const response = await fetch(apiUrl, { method: 'GET', credentials: 'omit', mode: 'cors' });
-      if (!response.ok) throw new Error(`공식몰 응답 오류 (${response.status})`);
-      const data = await response.json();
-      const candidates = collectCowayImageCandidates(data && data.obj ? data.obj.content : data);
-      let best = selectBestCowayImageCandidate(candidates, model);
-      let sourceLabel = '코웨이 공식몰 현재 제품';
+      let best = await findPrimeMattressImage(model);
+      let sourceLabel = best?.sourceLabel || '코웨이 공식몰 현재 제품';
       if (!best || best.score < 45 || !best.imageUrl) {
-        const legacy = LEGACY_COWAY_IMAGE_CATALOG[queryModel] || LEGACY_COWAY_IMAGE_CATALOG[normalizeCowayModel(model)];
-        if (legacy) {
-          best = { ...legacy, matchedModel: legacy.model, score: 100 };
-          sourceLabel = legacy.sourceLabel;
+        const queryModel = getCowayModelBase(model) || normalizeCowayModel(model);
+        const apiUrl = `https://www.coway.com/core/fproduct/list?pageSize=12&pageNumber=1&sortkey=SALES&filterFl=N&schtxt=${encodeURIComponent(queryModel)}`;
+        const response = await fetch(apiUrl, { method: 'GET', credentials: 'omit', mode: 'cors' });
+        if (!response.ok) throw new Error(`공식몰 응답 오류 (${response.status})`);
+        const data = await response.json();
+        const candidates = collectCowayImageCandidates(data && data.obj ? data.obj.content : data);
+        best = selectBestCowayImageCandidate(candidates, model);
+        if (!best || best.score < 45 || !best.imageUrl) {
+          const legacy = LEGACY_COWAY_IMAGE_CATALOG[queryModel] || LEGACY_COWAY_IMAGE_CATALOG[normalizeCowayModel(model)];
+          if (legacy) {
+            best = { ...legacy, matchedModel: legacy.model, score: 100 };
+            sourceLabel = legacy.sourceLabel;
+          }
         }
       }
       if (!best || best.score < 45 || !best.imageUrl) {
@@ -7648,6 +7850,7 @@
       // 기존 Promise.all 방식은 상품이 많을 때 일부 요청만 반영되는 문제가 있었다.
       const BATCH_SIZE = 400;
       const savedUpdates = { ...updates, updatedAt: Date.now() };
+      if (Object.hasOwn(updates, 'bundleDisc')) savedUpdates.bundleDiscExplicit = true;
       for (let i = 0; i < products.length; i += BATCH_SIZE) {
         const chunk = products.slice(i, i + BATCH_SIZE);
         const batch = writeBatch(window._db);
